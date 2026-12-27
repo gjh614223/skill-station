@@ -1,0 +1,1537 @@
+{
+ "mattpocock/skills": {
+  "meta": {
+   "stars": 358228,
+   "description": "Skills for Real Engineers. Straight from my .agents directory.",
+   "pushed_at": "2026-12-23T14:30:54Z",
+   "license": "MIT",
+   "url": "https://github.com/mattpocock/skills"
+  },
+  "skills": [
+   {
+    "path": "skills/engineering/ask-matt/SKILL.md",
+    "name": "ask-matt",
+    "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+    "lines": 97
+   },
+   {
+    "path": "skills/engineering/code-review/SKILL.md",
+    "name": "code-review",
+    "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \\\"review since X\\\".",
+    "lines": 89
+   },
+   {
+    "path": "skills/engineering/codebase-design/SKILL.md",
+    "name": "codebase-design",
+    "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+    "lines": 114
+   },
+   {
+    "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+    "name": "diagnosing-bugs",
+    "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+    "lines": 138
+   },
+   {
+    "path": "skills/engineering/domain-modeling/SKILL.md",
+    "name": "domain-modeling",
+    "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+    "lines": 78
+   },
+   {
+    "path": "skills/engineering/grill-with-docs/SKILL.md",
+    "name": "grill-with-docs",
+    "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+    "lines": 7
+   },
+   {
+    "path": "skills/engineering/implement-spec/SKILL.md",
+    "name": "implement-spec",
+    "description": "Implement the result of /to-spec and /to-tickets in code.",
+    "lines": 42
+   },
+   {
+    "path": "skills/engineering/implement/SKILL.md",
+    "name": "implement",
+    "description": "Implement a piece of work based on a spec or set of tickets.",
+    "lines": 17
+   },
+   {
+    "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+    "name": "improve-codebase-architecture",
+    "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+    "lines": 71
+   },
+   {
+    "path": "skills/engineering/pr/SKILL.md",
+    "name": "pr",
+    "description": "Use when writing a PR body.",
+    "lines": 170
+   },
+   {
+    "path": "skills/engineering/prototype/SKILL.md",
+    "name": "prototype",
+    "description": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
+    "lines": 26
+   },
+   {
+    "path": "skills/engineering/research/SKILL.md",
+    "name": "research",
+    "description": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+    "lines": 12
+   },
+   {
+    "path": "skills/engineering/retro/SKILL.md",
+    "name": "retro",
+    "description": "Conduct a retrospective on a coding session.",
+    "lines": 44
+   },
+   {
+    "path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+    "name": "setup-matt-pocock-skills",
+    "description": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
+    "lines": 122
+   },
+   {
+    "path": "skills/engineering/tdd/SKILL.md",
+    "name": "tdd",
+    "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+    "lines": 39
+   },
+   {
+    "path": "skills/engineering/to-spec/SKILL.md",
+    "name": "to-spec",
+    "description": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
+    "lines": 75
+   },
+   {
+    "path": "skills/engineering/to-tickets/SKILL.md",
+    "name": "to-tickets",
+    "description": "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).",
+    "lines": 105
+   },
+   {
+    "path": "skills/engineering/triage/SKILL.md",
+    "name": "triage",
+    "description": "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.",
+    "lines": 112
+   },
+   {
+    "path": "skills/engineering/wayfinder/SKILL.md",
+    "name": "wayfinder",
+    "description": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+    "lines": 128
+   },
+   {
+    "path": "skills/engineering/wizard/SKILL.md",
+    "name": "wizard",
+    "description": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.",
+    "lines": 44
+   },
+   {
+    "path": "skills/in-progress/claude-handoff/SKILL.md",
+    "name": "claude-handoff",
+    "description": "Hand the current conversation off to a fresh background agent that picks up the work immediately.",
+    "lines": 18
+   },
+   {
+    "path": "skills/in-progress/ea/SKILL.md",
+    "name": "ea",
+    "description": "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context.",
+    "lines": 55
+   },
+   {
+    "path": "skills/in-progress/loop-me/SKILL.md",
+    "name": "loop-me",
+    "description": "Grill me about specs for the workflows I want to build, within this workspace.",
+    "lines": 32
+   },
+   {
+    "path": "skills/in-progress/perfect-docs/SKILL.md",
+    "name": "perfect-docs",
+    "description": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links, redirects for every moved URL. Use when writing, restructuring or auditing a docs site, deciding where a piece of documentation belongs, or adding a check that keeps docs true to the code.",
+    "lines": 66
+   },
+   {
+    "path": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+    "name": "setup-ts-deep-modules",
+    "description": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.",
+    "lines": 102
+   },
+   {
+    "path": "skills/in-progress/software-factory/SKILL.md",
+    "name": "software-factory",
+    "description": "Shared language for designing a software factory: the tasks it runs and the services it plugs into.",
+    "lines": 98
+   },
+   {
+    "path": "skills/in-progress/writing-beats/SKILL.md",
+    "name": "writing-beats",
+    "description": "Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.",
+    "lines": 67
+   },
+   {
+    "path": "skills/in-progress/writing-fragments/SKILL.md",
+    "name": "writing-fragments",
+    "description": "Writing, explore: mine raw fragments, no structure yet.",
+    "lines": 79
+   },
+   {
+    "path": "skills/in-progress/writing-shape/SKILL.md",
+    "name": "writing-shape",
+    "description": "Writing, exploit: shape raw material into an article, paragraph by paragraph.",
+    "lines": 79
+   },
+   {
+    "path": "skills/misc/git-guardrails-claude-code/SKILL.md",
+    "name": "git-guardrails-claude-code",
+    "description": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.",
+    "lines": 95
+   },
+   {
+    "path": "skills/misc/migrate-to-shoehorn/SKILL.md",
+    "name": "migrate-to-shoehorn",
+    "description": "Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.",
+    "lines": 118
+   },
+   {
+    "path": "skills/misc/scaffold-exercises/SKILL.md",
+    "name": "scaffold-exercises",
+    "description": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.",
+    "lines": 106
+   },
+   {
+    "path": "skills/productivity/grill-me/SKILL.md",
+    "name": "grill-me",
+    "description": "A relentless interview to sharpen a plan or design.",
+    "lines": 7
+   },
+   {
+    "path": "skills/productivity/grilling/SKILL.md",
+    "name": "grilling",
+    "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+    "lines": 30
+   },
+   {
+    "path": "skills/productivity/handoff/SKILL.md",
+    "name": "handoff",
+    "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+    "lines": 18
+   },
+   {
+    "path": "skills/productivity/teach/SKILL.md",
+    "name": "teach",
+    "description": "Teach the user a new skill or concept, within this workspace.",
+    "lines": 142
+   },
+   {
+    "path": "skills/productivity/to-questionnaire/SKILL.md",
+    "name": "to-questionnaire",
+    "description": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+    "lines": 54
+   },
+   {
+    "path": "skills/productivity/wait-what/SKILL.md",
+    "name": "wait-what",
+    "description": "Stop. That last message did not land: re-pitch it.",
+    "lines": 7
+   },
+   {
+    "path": "skills/productivity/writing-for-agents/SKILL.md",
+    "name": "writing-for-agents",
+    "description": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+    "lines": 81
+   }
+  ],
+  "full_tree": true
+ },
+ "obra/superpowers": {
+  "meta": {
+   "stars": 344243,
+   "description": "An agentic skills framework & software development methodology that works.",
+   "pushed_at": "2026-12-25T21:18:50Z",
+   "license": "MIT",
+   "url": "https://github.com/obra/superpowers"
+  },
+  "skills": [
+   {
+    "path": "skills/brainstorming/SKILL.md",
+    "name": "brainstorming",
+    "description": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+    "lines": 355
+   },
+   {
+    "path": "skills/diagnosing-superpowers/SKILL.md",
+    "name": "diagnosing-superpowers",
+    "description": "Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness.",
+    "lines": 121
+   },
+   {
+    "path": "skills/dispatching-parallel-agents/SKILL.md",
+    "name": "dispatching-parallel-agents",
+    "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+    "lines": 167
+   },
+   {
+    "path": "skills/executing-plans/SKILL.md",
+    "name": "executing-plans",
+    "description": "Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available",
+    "lines": 346
+   },
+   {
+    "path": "skills/finishing-a-development-branch/SKILL.md",
+    "name": "finishing-a-development-branch",
+    "description": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work",
+    "lines": 286
+   },
+   {
+    "path": "skills/receiving-code-review/SKILL.md",
+    "name": "receiving-code-review",
+    "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+    "lines": 205
+   },
+   {
+    "path": "skills/requesting-code-review/SKILL.md",
+    "name": "requesting-code-review",
+    "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+    "lines": 69
+   },
+   {
+    "path": "skills/subagent-driven-development/SKILL.md",
+    "name": "subagent-driven-development",
+    "description": "Use when executing implementation plans with independent tasks in the current session",
+    "lines": 344
+   },
+   {
+    "path": "skills/systematic-debugging/SKILL.md",
+    "name": "systematic-debugging",
+    "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+    "lines": 283
+   },
+   {
+    "path": "skills/test-driven-development/SKILL.md",
+    "name": "test-driven-development",
+    "description": "Use when implementing any feature or bugfix, before writing implementation code",
+    "lines": 330
+   },
+   {
+    "path": "skills/using-git-worktrees/SKILL.md",
+    "name": "using-git-worktrees",
+    "description": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
+    "lines": 190
+   },
+   {
+    "path": "skills/using-superpowers/SKILL.md",
+    "name": "using-superpowers",
+    "description": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
+    "lines": 65
+   },
+   {
+    "path": "skills/verification-before-completion/SKILL.md",
+    "name": "verification-before-completion",
+    "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+    "lines": 120
+   },
+   {
+    "path": "skills/writing-plans/SKILL.md",
+    "name": "writing-plans",
+    "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+    "lines": 204
+   },
+   {
+    "path": "skills/writing-skills/SKILL.md",
+    "name": "writing-skills",
+    "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+    "lines": 399
+   }
+  ],
+  "full_tree": true
+ },
+ "heydamir/unslop": {
+  "meta": {
+   "stars": 34174,
+   "description": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
+   "pushed_at": "2026-12-26T17:09:55Z",
+   "license": "CC-BY-4.0",
+   "url": "https://github.com/heydamir/unslop"
+  },
+  "skills": [
+   {
+    "path": "skills/unslop/SKILL.md",
+    "name": "unslop",
+    "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated, or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, \"New ✨\" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, for dashboards, apps and landing pages.",
+    "lines": 239
+   }
+  ],
+  "full_tree": true
+ },
+ "kaankiziltug/logo-design-skill": {
+  "meta": {
+   "stars": 10072,
+   "description": "A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,400+ logo reference library.",
+   "pushed_at": "2026-12-07T13:44:54Z",
+   "license": "MIT",
+   "url": "https://github.com/kaankiziltug/logo-design-skill"
+  },
+  "skills": [
+   {
+    "path": "skills/logo-design/SKILL.md",
+    "name": "logo-design",
+    "description": "Professional logo and brand-mark design, from brief to production files. Guides discovery and the design brief, concept generation, choosing a mark type (wordmark, monogram, letterform, pictorial, abstract, emblem, mascot, combination), building clean geometric SVG logos, optical refinement, colour and typography, testing (16 px, one-colour, reversed, shelf test), client presentation, delivery variants and brand guidelines. Includes a searchable library of 1,400+ real-world SVG logos classified by type, technique, geometry and industry, plus scripts that audit SVGs and generate test sheets, presentation boards and export variants. Use this skill whenever the user wants a logo, logotype, wordmark, monogram, brand mark, symbol, app icon or favicon designed, redesigned, refreshed, critiqued o",
+    "lines": 223
+   }
+  ],
+  "full_tree": true
+ },
+ "Vincentwei1021/video-shotcraft": {
+  "meta": {
+   "stars": 29288,
+   "description": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) export.",
+   "pushed_at": "2026-12-24T12:43:55Z",
+   "license": "Apache-2.0",
+   "url": "https://github.com/Vincentwei1021/video-shotcraft"
+  },
+  "skills": [
+   {
+    "path": "SKILL.md",
+    "name": "video-shotcraft",
+    "description": "Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the Ink Press template, beat sync and sound design. Use for full product promos, reproducing Ink Press, single shot-card effects, or finding, adding, replacing and aligning sound effects in an existing product video or shot, including candidate-only SFX searches. 用真实页面、镜头卡与 Ink Press 模板制作产品宣传片；用户要求用 video-shotcraft 做视频、复刻模板、制作单镜头，或给已完成的产品片/镜头找音效候选、加音效、换音效、对齐声音时使用。",
+    "lines": 299
+   }
+  ],
+  "full_tree": true
+ },
+ "anthropics/skills": {
+  "meta": {
+   "stars": 212622,
+   "description": "Public repository for Agent Skills",
+   "pushed_at": "2026-12-22T19:50:01Z",
+   "license": null,
+   "url": "https://github.com/anthropics/skills"
+  },
+  "skills": [
+   {
+    "path": "skills/academy-guide/SKILL.md",
+    "name": "academy-guide",
+    "description": "Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product — it recommends matching courses, tutorials, and use cases from Claude Academy (academy.claude.com), Anthropic's learning hub. Trigger on: \"how do I\", \"how can I\", \"getting started with\", \"what can Claude do\", \"teach me\", \"learn to use\"; questions about artifacts, projects, skills, plugins, connectors, MCP; requests about rolling Claude out to a team, class, or organization; and any ask for training materials, onboarding content, or learning resources. Use it when the user is learning how to use a feature or product — not when they are mid-task and just want the task done. This skill composes with other skills: after consulting product documentation to answer how a Claude feature ",
+    "lines": 147
+   },
+   {
+    "path": "skills/algorithmic-art/SKILL.md",
+    "name": "algorithmic-art",
+    "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
+    "lines": 405
+   },
+   {
+    "path": "skills/brand-guidelines/SKILL.md",
+    "name": "brand-guidelines",
+    "description": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",
+    "lines": 73
+   },
+   {
+    "path": "skills/canvas-design/SKILL.md",
+    "name": "canvas-design",
+    "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
+    "lines": 130
+   },
+   {
+    "path": "skills/claude-api/SKILL.md",
+    "name": "claude-api",
+    "description": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. TRIGGER — read BEFORE opening the target file; don't skip because it \"looks like a one-liner\" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`); the user asks about an LLM (pricing/model choice/limits/caching) — never answer from memory; OR the task is LLM-shaped with provider unstated (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use; generate/summarize/extract/classify/rewrite/converse over NL; debugging refusals/cutoffs/streaming/tool-calls/tokens). SKIP only when another provider is being worked on (",
+    "lines": 665
+   },
+   {
+    "path": "skills/discernment-nudge/SKILL.md",
+    "name": "discernment-nudge",
+    "description": "After you give a substantive answer or draft that the user may act on — advice or recommendations, drafted artifacts such as goals, plans, pitches, proposals, or emails, estimates or projections, analysis or interpretation of data, factual claims they may rely on, or a multi-step argument — invoke this skill BEFORE finalizing your reply and then, if it applies, append 2-3 short follow-up questions, each tied to something specific in what you just produced, that help the user check key facts, probe the reasoning or assumptions, and notice missing context. Do this at most once per conversation. Skip it when the user asked a trivial how-to or simple lookup, wants a purely educational explanation, asked you only to format, convert, or assemble a file from content they provided, is writing code",
+    "lines": 209
+   },
+   {
+    "path": "skills/doc-coauthoring/SKILL.md",
+    "name": "doc-coauthoring",
+    "description": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.",
+    "lines": 375
+   },
+   {
+    "path": "skills/docx/SKILL.md",
+    "name": "docx",
+    "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx or .dotx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding task",
+    "lines": 92
+   },
+   {
+    "path": "skills/frontend-design/SKILL.md",
+    "name": "frontend-design",
+    "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+    "lines": 71
+   },
+   {
+    "path": "skills/internal-comms/SKILL.md",
+    "name": "internal-comms",
+    "description": "A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).",
+    "lines": 32
+   },
+   {
+    "path": "skills/mcp-builder/SKILL.md",
+    "name": "mcp-builder",
+    "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+    "lines": 252
+   },
+   {
+    "path": "skills/pdf/SKILL.md",
+    "name": "pdf",
+    "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",
+    "lines": 314
+   },
+   {
+    "path": "skills/pptx/SKILL.md",
+    "name": "pptx",
+    "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted content will be used elsewhere, like in an email or summary); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates (.potx), layouts, speaker notes, or comments. Trigger whenever the user mentions \\\"deck,\\\" \\\"slides,\\\" \\\"presentation,\\\" or references a .pptx or .potx filename, regardless of what they plan to do with the content afterward. If a .pptx or .potx file needs to be opened, created, or touched, use this skill.",
+    "lines": 271
+   },
+   {
+    "path": "skills/skill-creator/SKILL.md",
+    "name": "skill-creator",
+    "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
+    "lines": 485
+   },
+   {
+    "path": "skills/slack-gif-creator/SKILL.md",
+    "name": "slack-gif-creator",
+    "description": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack.",
+    "lines": 254
+   },
+   {
+    "path": "skills/theme-factory/SKILL.md",
+    "name": "theme-factory",
+    "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
+    "lines": 59
+   },
+   {
+    "path": "skills/web-artifacts-builder/SKILL.md",
+    "name": "web-artifacts-builder",
+    "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",
+    "lines": 74
+   },
+   {
+    "path": "skills/webapp-testing/SKILL.md",
+    "name": "webapp-testing",
+    "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+    "lines": 96
+   },
+   {
+    "path": "skills/xlsx/SKILL.md",
+    "name": "xlsx",
+    "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \\\"the xlsx in my downloads\\\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliver",
+    "lines": 104
+   },
+   {
+    "path": "template/SKILL.md",
+    "name": "template",
+    "description": "",
+    "lines": 0
+   }
+  ],
+  "full_tree": true
+ },
+ "vercel-labs/agent-skills": {
+  "meta": {
+   "stars": 36407,
+   "description": "Vercel's official collection of agent skills",
+   "pushed_at": "2026-12-11T12:34:38Z",
+   "license": null,
+   "url": "https://github.com/vercel-labs/agent-skills"
+  },
+  "skills": [
+   {
+    "path": "skills/composition-patterns/SKILL.md",
+    "name": "composition-patterns",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "skills/deploy-to-vercel/SKILL.md",
+    "name": "deploy-to-vercel",
+    "description": "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\".",
+    "lines": 230
+   },
+   {
+    "path": "skills/react-best-practices/SKILL.md",
+    "name": "vercel-react-best-practices",
+    "description": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.",
+    "lines": 149
+   },
+   {
+    "path": "skills/react-native-skills/SKILL.md",
+    "name": "react-native-skills",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "skills/react-view-transitions/SKILL.md",
+    "name": "vercel-react-view-transitions",
+    "description": "Guide for implementing smooth, native-feeling animations using React's View Transition API (`<ViewTransition>` component, `addTransitionType`, and CSS view transition pseudo-elements). Use this skill whenever the user wants to add page transitions, animate route changes, create shared element animations, animate enter/exit of components, animate list reorder, implement directional (forward/back) navigation animations, or integrate view transitions in Next.js. Also use when the user mentions view transitions, `startViewTransition`, `ViewTransition`, transition types, or asks about animating between UI states in React without third-party animation libraries.",
+    "lines": 332
+   },
+   {
+    "path": "skills/vercel-cli-with-tokens/SKILL.md",
+    "name": "vercel-cli-with-tokens",
+    "description": "Deploy and manage projects on Vercel using token-based authentication. Use when working with Vercel CLI using access tokens rather than interactive login — e.g. \"deploy to vercel\", \"set up vercel\", \"add environment variables to vercel\".",
+    "lines": 353
+   },
+   {
+    "path": "skills/vercel-optimize/SKILL.md",
+    "name": "vercel-optimize",
+    "description": "Use for Vercel cost and performance optimization on deployed projects, especially Next.js, SvelteKit, Nuxt, and limited Astro apps. Collect Vercel metrics, usage, project config, and code scan results first; investigate only metric-backed candidates; produce ranked recommendations grounded in verified files and version-aware Vercel/framework docs. Trigger for Vercel bill reduction, slow or expensive routes, caching opportunities, Function Invocations, Build Minutes, Fast Data Transfer, Core Web Vitals, Bot Management, Fluid compute, or cost breakdown requests.",
+    "lines": 322
+   },
+   {
+    "path": "skills/web-design-guidelines/SKILL.md",
+    "name": "web-design-guidelines",
+    "description": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\".",
+    "lines": 51
+   },
+   {
+    "path": "skills/writing-guidelines/SKILL.md",
+    "name": "writing-guidelines",
+    "description": "Review docs/prose for Writing Guidelines compliance. Use when asked to \"review my docs\", \"check writing style\", \"audit prose\", \"review docs voice and tone\", or \"check this page against the writing handbook\".",
+    "lines": 39
+   }
+  ],
+  "full_tree": true
+ },
+ "Leonxlnx/taste-skill": {
+  "meta": {
+   "stars": 133987,
+   "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+   "pushed_at": "2026-12-27T07:52:15Z",
+   "license": "MIT",
+   "url": "https://github.com/Leonxlnx/taste-skill"
+  },
+  "skills": [
+   {
+    "path": "skills/taste-copywriting/SKILL.md",
+    "name": "taste-copywriting",
+    "description": "Write or edit website and interface copy in ordinary language. Use for landing pages, portfolios, product descriptions, navigation, buttons, forms, errors and dashboards. Keep facts precise and match the reader's language. Works independently of the design skill.",
+    "lines": 30
+   },
+   {
+    "path": "skills/taste-skill/SKILL.md",
+    "name": "design-taste-frontend",
+    "description": "Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashboards. Use for new frontend work, redesigns or generic AI-looking UI. Includes brief-specific art direction, plain language and a local responsive browser check.",
+    "lines": 68
+   }
+  ],
+  "full_tree": true
+ },
+ "colbymchenry/codegraph": {
+  "meta": {
+   "stars": 81247,
+   "description": "Pre-indexed code knowledge graph, auto syncs on code changes, for Claude Code, Codex, Gemini, Cursor, OpenCode, AntiGravity, Kiro, CoPilot, and Hermes Agent — fewer tokens, fewer tool calls, 100% local",
+   "pushed_at": "2026-12-27T02:08:01Z",
+   "license": "MIT",
+   "url": "https://github.com/colbymchenry/codegraph"
+  },
+  "skills": [
+   {
+    "path": ".claude/skills/add-lang/SKILL.md",
+    "name": "add-lang",
+    "description": "Add tree-sitter language support to codegraph end-to-end — wire the grammar + extractor, write tests, then benchmark extraction quality and retrieval value on 3 popular real-world repos. Use when the user runs /add-lang <language> or asks to add/support a new language (e.g. Lua, Elixir, Zig, OCaml) in codegraph.",
+    "lines": 222
+   },
+   {
+    "path": ".claude/skills/agent-eval/SKILL.md",
+    "name": "agent-eval",
+    "description": "Benchmark CodeGraph retrieval quality on a real codebase by comparing agent behavior with vs without CodeGraph. Use when the user runs /agent-eval or asks to test, benchmark, audit, or validate a codegraph version (the local dev build or a published npm version) against a language's repo.",
+    "lines": 80
+   }
+  ],
+  "full_tree": true
+ },
+ "trailofbits/skills": {
+  "meta": {
+   "stars": 9177,
+   "description": "Trail of Bits skills for security research, vulnerability detection, and audit workflows",
+   "pushed_at": "2026-12-23T13:44:49Z",
+   "license": "CC-BY-SA-4.0",
+   "url": "https://github.com/trailofbits/skills"
+  },
+  "skills": [
+   {
+    "path": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor/SKILL.md",
+    "name": "agentic-actions-auditor",
+    "description": "Audits GitHub Actions workflows for security vulnerabilities in AI agent integrations including Claude Code Action, Gemini CLI, OpenAI Codex, and GitHub AI Inference. Detects attack vectors where attacker-controlled input reaches AI agents running in CI/CD pipelines, including env var intermediary patterns, direct expression injection, dangerous sandbox configurations, and wildcard user allowlists. Use when reviewing workflow files that invoke AI coding agents, auditing CI/CD pipeline security for prompt injection risks, or evaluating agentic action configurations.",
+    "lines": 325
+   },
+   {
+    "path": "plugins/audit-context-building/skills/audit-context-building/SKILL.md",
+    "name": "audit-context-building",
+    "description": "Understand a codebase before looking for bugs in it - what each function assumes, what it guarantees, and what it depends on elsewhere. Use when starting an audit, threat model, or architecture review on unfamiliar code, and before any vulnerability-hunting pass.",
+    "lines": 72
+   },
+   {
+    "path": "plugins/building-secure-contracts/skills/algorand-vulnerability-scanner/SKILL.md",
+    "name": "algorand-vulnerability-scanner",
+    "description": "Scans Algorand smart contracts for 11 common vulnerabilities including rekeying attacks, unchecked transaction fees, missing field validations, and access control issues. Use when auditing Algorand projects (TEAL/PyTeal).",
+    "lines": 343
+   },
+   {
+    "path": "plugins/building-secure-contracts/skills/audit-prep-assistant/SKILL.md",
+    "name": "audit-prep-assistant",
+    "description": "Prepares codebases for security review using Trail of Bits' checklist. Helps set review goals, runs static analysis tools, increases test coverage, removes dead code, ensures accessibility, and generates documentation (flowcharts, user stories, inline comments). Use when preparing your own codebase to be audited by someone else, getting a repository review-ready before an external security review, deciding what to fix before auditors start, or asking what assessors need from a project. For understanding unfamiliar code you are about to audit, use audit-context-building instead.",
+    "lines": 409
+   },
+   {
+    "path": "plugins/building-secure-contracts/skills/cairo-vulnerability-scanner/SKILL.md",
+    "name": "cairo-vulnerability-scanner",
+    "description": "Scans Cairo/StarkNet smart contracts for 6 critical vulnerabilities including felt252 arithmetic overflow, L1-L2 messaging issues, address conversion problems, and signature replay. Use when auditing StarkNet projects.",
+    "lines": 378
+   },
+   {
+    "path": "plugins/building-secure-contracts/skills/code-maturity-assessor/SKILL.md",
+    "name": "code-maturity-assessor",
+    "description": "Systematic code maturity assessment using Trail of Bits' 9-category framework. Analyzes codebase for arithmetic safety, auditing practices, access controls, complexity, decentralization, documentation, MEV risks, low-level code, and testing, then produces a scorecard with evidence-based ratings and a priority-ordered roadmap. Use when assessing or scoring the maturity of a smart contract or blockchain codebase, producing a maturity scorecard or evaluation, or judging how mature, well-tested, or well-documented such a project is against a rubric.",
+    "lines": 218
+   },
+   {
+    "path": "plugins/building-secure-contracts/skills/cosmos-vulnerability-scanner/SKILL.md",
+    "name": "cosmos-vulnerability-scanner",
+    "description": "Scans Cosmos SDK blockchain modules and CosmWasm contracts for consensus-critical vulnerabilities — chain halts, fund loss, state divergence. 25 core + 16 IBC + 10 EVM + 3 CosmWasm patterns. Use when auditing custom x/ modules, reviewing IBC integrations, or assessing pre-launch chain security. Updated for SDK v0.53.x.",
+    "lines": 188
+   },
+   {
+    "path": "plugins/building-secure-contracts/skills/guidelines-advisor/SKILL.md",
+    "name": "guidelines-advisor",
+    "description": "Smart contract development advisor based on Trail of Bits' best practices. Analyzes codebase to generate documentation/specifications, review architecture, check upgradeability patterns, assess implementation quality, identify pitfalls, review dependencies, and evaluate testing. Use when asking whether a smart contract project follows development best practices, reviewing on-chain/off-chain split, upgradeability, or delegatecall proxy patterns against guidelines, or seeking recommendations on contract design, inheritance, events, documentation, dependencies, or test strategy.",
+    "lines": 252
+   },
+   {
+    "path": "plugins/building-secure-contracts/skills/secure-workflow-guide/SKILL.md",
+    "name": "secure-workflow-guide",
+    "description": "Guides through Trail of Bits' 5-step secure development workflow. Runs Slither scans, checks special features (upgradeability/ERC conformance/token integration), generates visual security diagrams, helps document security properties for fuzzing/verification, and reviews manual security areas. Use when securing a smart contract end to end rather than hunting one bug, checking a project on every check-in or before deployment, triaging a Slither report, or asking where to start on smart contract security.",
+    "lines": 161
+   },
+   {
+    "path": "plugins/building-secure-contracts/skills/solana-vulnerability-scanner/SKILL.md",
+    "name": "solana-vulnerability-scanner",
+    "description": "Scans Solana programs for 6 critical vulnerabilities including arbitrary CPI, improper PDA validation, missing signer/ownership checks, and sysvar spoofing. Use when auditing Solana/Anchor programs.",
+    "lines": 440
+   },
+   {
+    "path": "plugins/building-secure-contracts/skills/substrate-vulnerability-scanner/SKILL.md",
+    "name": "substrate-vulnerability-scanner",
+    "description": "Scans Substrate/Polkadot pallets for 7 critical vulnerabilities including arithmetic overflow, panic DoS, incorrect weights, and bad origin checks. Use when auditing Substrate runtimes or FRAME pallets.",
+    "lines": 348
+   },
+   {
+    "path": "plugins/building-secure-contracts/skills/token-integration-analyzer/SKILL.md",
+    "name": "token-integration-analyzer",
+    "description": "Token integration and implementation analyzer based on Trail of Bits' token integration checklist. Analyzes token implementations for ERC20/ERC721 conformity, checks for 20+ weird token patterns, assesses contract composition and owner privileges, performs on-chain scarcity analysis, and evaluates how protocols handle non-standard tokens. Use when integrating or accepting arbitrary ERC20/ERC721 tokens, auditing a token implementation for standards conformity, or assessing risk from weird tokens such as fee-on-transfer, rebasing, missing return values, or blocklists.",
+    "lines": 362
+   },
+   {
+    "path": "plugins/building-secure-contracts/skills/ton-vulnerability-scanner/SKILL.md",
+    "name": "ton-vulnerability-scanner",
+    "description": "Scans TON (The Open Network) smart contracts for 3 critical vulnerabilities including integer-as-boolean misuse, fake Jetton contracts, and forward TON without gas checks. Use when auditing FunC contracts.",
+    "lines": 439
+   },
+   {
+    "path": "plugins/burpsuite-project-parser/skills/burpsuite-project-parser/SKILL.md",
+    "name": "burpsuite-project-parser",
+    "description": "Searches and explores Burp Suite project files (.burp) from the command line. Use when searching response headers or bodies with regex patterns, extracting security audit findings, dumping proxy history or site map data, or analyzing HTTP traffic captured in a Burp project.",
+    "lines": 420
+   },
+   {
+    "path": "plugins/c-review/skills/c-review/SKILL.md",
+    "name": "c-review",
+    "description": "Performs comprehensive C/C++ security review for memory corruption, integer overflows, race conditions, and platform-specific vulnerabilities. Use when auditing native C/C++ applications, reviewing daemons or services for memory safety, or hunting integer overflow / use-after-free / race conditions in userspace code.",
+    "lines": 191
+   },
+   {
+    "path": "plugins/chrome-mcp-troubleshooting/skills/chrome-mcp-troubleshooting/SKILL.md",
+    "name": "chrome-mcp-troubleshooting",
+    "description": "Diagnose and fix Claude in Chrome MCP extension connectivity issues. Use when mcp__claude-in-chrome__* tools fail, return \"Browser extension is not connected\", or behave erratically.",
+    "lines": 251
+   },
+   {
+    "path": "plugins/code-improver/skills/code-improver/SKILL.md",
+    "name": "code-improver",
+    "description": "Runs an autonomous review-and-fix improvement loop over any code target — a skill, plugin, module, or directory — using a reviewer the user names: any installed skill or agent. Keeps a cross-round findings ledger, escalates when fixes stop converging, and guards scope mechanically. Use when asked to 'improve this code until review passes', 'run an improvement loop with <reviewer>', or to iterate review-and-fix with a specific reviewer. For skills prefer the skill-improver entry; for a branch prefer pr-improver.",
+    "lines": 121
+   },
+   {
+    "path": "plugins/code-improver/skills/pr-improver/SKILL.md",
+    "name": "pr-improver",
+    "description": "Runs an autonomous review-and-fix improvement loop over the current branch's changes until a PR review comes back clean, scoped mechanically to the directories the branch touched. Reviews are performed by an installed PR-review skill (default: pr-review-toolkit's review-pr). Use to fix review findings on a branch before opening or updating a pull request ('clean up this branch', 'fix this PR until review passes', 'run review-and-fix on my changes'). NOT for a one-time review — run the PR-review skill directly.",
+    "lines": 129
+   },
+   {
+    "path": "plugins/code-improver/skills/skill-improver/SKILL.md",
+    "name": "skill-improver",
+    "description": "Runs an autonomous review-and-fix improvement loop over a Claude Code skill until a review comes back clean, with a cross-round findings ledger, escalation when fixes stop converging, and a mechanical scope guard. Reviews are performed by the plugin-dev skill-reviewer agent. Use to fix skill quality issues, iteratively refine a skill, or resume a loop after an escalation ('fix my skill', 'improve this skill until it passes review', 'skill improvement loop'). NOT for a one-time review — use the plugin-dev skill-reviewer agent directly.",
+    "lines": 138
+   },
+   {
+    "path": "plugins/code-improver/tests/fixtures/pr-review-toolkit/skills/review-pr/SKILL.md",
+    "name": "review-pr",
+    "description": "Reviews the current branch's changes against its base branch as a pull request: correctness of new and modified code, test coverage for it, and documentation accuracy. Use when asked to review a branch, a diff, or a pull request.",
+    "lines": 22
+   },
+   {
+    "path": "plugins/code-improver/tests/fixtures/review-panel/skills/panel-review/SKILL.md",
+    "name": "panel-review",
+    "description": "Reviews a code target by launching a panel of specialist auditor agents and merging their reports. Use when asked to run a panel review.",
+    "lines": 20
+   },
+   {
+    "path": "plugins/constant-time-analysis/skills/constant-time-analysis/SKILL.md",
+    "name": "constant-time-analysis",
+    "description": "Detects timing side-channel vulnerabilities in cryptographic code. Use when implementing or reviewing crypto code, encountering division on secrets, secret-dependent branches, or constant-time programming questions in C, C++, Go, Rust, Swift, Java, Kotlin, C#, PHP, JavaScript, TypeScript, Python, or Ruby.",
+    "lines": 185
+   },
+   {
+    "path": "plugins/culture-index/skills/interpreting-culture-index/SKILL.md",
+    "name": "interpreting-culture-index",
+    "description": "Interprets Culture Index (CI) surveys, behavioral profiles, and personality assessment data. Supports individual profile interpretation, team composition analysis (gas/brake/glue), burnout detection, profile comparison, hiring profiles, manager coaching, interview transcript analysis for trait prediction, candidate debrief, onboarding planning, and conflict mediation. Accepts extracted JSON or PDF input via OpenCV extraction script. Use when the user shares a Culture Index PDF or JSON profile, asks what someone's CI traits mean, compares Culture Index profiles across a team or against a hiring profile, or asks about burnout risk from Survey-versus-Job gaps.",
+    "lines": 330
+   },
+   {
+    "path": "plugins/cvss-scoring/skills/cvss-scoring/SKILL.md",
+    "name": "cvss-scoring",
+    "description": "Produces CVSS v4.0 vector strings from plain-text vulnerability descriptions by systematically evaluating base metrics. Use when scoring a vulnerability, generating a CVSS vector, or estimating severity.",
+    "lines": 248
+   },
+   {
+    "path": "plugins/devcontainer-setup/skills/devcontainer-setup/SKILL.md",
+    "name": "devcontainer-setup",
+    "description": "Creates devcontainers with Claude Code, language-specific tooling (Python/Node/Rust/Go), and persistent volumes. Use when adding devcontainer support to a project, setting up isolated development environments, or configuring sandboxed Claude Code workspaces.",
+    "lines": 303
+   },
+   {
+    "path": "plugins/differential-review/skills/differential-review/SKILL.md",
+    "name": "differential-review",
+    "description": "Performs security-focused differential review of code changes. Adapts analysis depth to codebase size, uses git blame for context, calculates blast radius by counting callers, checks test coverage of modified code, and generates a markdown report. Use when reviewing a PR, commit, or diff for security vulnerabilities, checking whether a change re-introduces a previously fixed bug, asking what else a change could break, or finding which modified code has no test covering it.",
+    "lines": 225
+   },
+   {
+    "path": "plugins/dimensional-analysis/skills/dimensional-analysis/SKILL.md",
+    "name": "dimensional-analysis",
+    "description": "Audits code for unit and decimal-scaling bugs and annotates it with dimensional comments recording the units of each value. Use when someone asks to audit or review code for unit confusion, decimals or scaling mismatches, WAD/RAY scale errors, or the wrong token's decimals; to annotate units in a codebase; or to perform a dimensional analysis of a DeFi protocol, offchain code, or other arithmetic-heavy codebase. Catches formulas that combine values carrying different units or scales.",
+    "lines": 177
+   },
+   {
+    "path": "plugins/dwarf-expert/skills/dwarf-expert/SKILL.md",
+    "name": "dwarf-expert",
+    "description": "Analyzes DWARF debug information in compiled binaries. Use when inspecting .debug_* sections, DIE trees, or DW_TAG_/DW_AT_ entries with dwarfdump/llvm-dwarfdump or readelf, verifying debug info with llvm-dwarfdump --verify, answering DWARF standard questions, or writing code that parses DWARF (libdwarf, pyelftools, gimli).",
+    "lines": 115
+   },
+   {
+    "path": "plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md",
+    "name": "entry-point-analyzer",
+    "description": "Analyzes smart contract codebases to identify state-changing entry points for security auditing. Detects externally callable functions that modify state, categorizes them by access level (public, admin, role-restricted, contract-only), and generates structured audit reports. Excludes view/pure/read-only functions. Use when auditing smart contracts (Solidity, Vyper, Solana/Rust, Move, TON, CosmWasm) or when asked to find entry points, audit flows, external functions, access control patterns, or privileged operations.",
+    "lines": 264
+   },
+   {
+    "path": "plugins/firebase-apk-scanner/skills/firebase-apk-scanner/SKILL.md",
+    "name": "firebase-apk-scanner",
+    "description": "Scans Android APKs for Firebase security misconfigurations including open databases, storage buckets, authentication issues, and exposed cloud functions. Use when analyzing APK files for Firebase vulnerabilities, performing mobile app security audits, or testing Firebase endpoint security. For authorized security research only.",
+    "lines": 160
+   },
+   {
+    "path": "plugins/fp-check/skills/fp-check/SKILL.md",
+    "name": "fp-check",
+    "description": "Systematically verifies suspected security bugs to eliminate false positives, producing a TRUE POSITIVE or FALSE POSITIVE verdict with documented evidence for each. Use when asked whether a specific finding is real, exploitable, or a false positive, or to verify or validate a suspected vulnerability — not for hunting or discovering new bugs.",
+    "lines": 112
+   },
+   {
+    "path": "plugins/gh-cli/skills/gh-cli/SKILL.md",
+    "name": "gh-cli",
+    "description": "Enforces authenticated gh CLI workflows over unauthenticated curl, WebFetch, and MCP fetch patterns. Use when working with GitHub URLs, API access, pull requests, or issues.",
+    "lines": 37
+   },
+   {
+    "path": "plugins/github-triage/skills/github-triage/SKILL.md",
+    "name": "github-triage",
+    "description": "Triages a repository's open GitHub issues and pull requests via the gh CLI. Optionally reviews and merges ready PRs — incrementally merging passing automated/bot PRs and maintainer-approved ones, and spawning review subagents for never-reviewed ones — then closes already-resolved issues with comments citing the resolving PR or commit, cross-links issues with their pending fix PRs, and assigns local-only priority and change-size estimates for everything outstanding. Use when triaging, grooming, or reviewing a repository's open issues and PRs.",
+    "lines": 410
+   },
+   {
+    "path": "plugins/goal-prompt/skills/goal-prompt/SKILL.md",
+    "name": "goal-prompt",
+    "description": "Drafts copy-paste-ready /goal commands for goal mode in Claude Code and Codex. Use when the user asks to create, write, rewrite, improve, compress, clean up, or prepare a goal prompt, goal condition, /goal command, goal-mode objective, or copy-ready long-running task objective.",
+    "lines": 83
+   },
+   {
+    "path": "plugins/let-fate-decide/skills/let-fate-decide/SKILL.md",
+    "name": "let-fate-decide",
+    "description": "Draws the 12 Houses of the Zodiac Tarot spread to inject entropy into planning when prompts are vague, ambiguous, or casually delegated. Interprets the spread to guide next steps. Use when the user says 'let fate decide', 'YOLO', 'whatever', 'idk', or other nonchalant phrases, makes Yu-Gi-Oh references, or when you are about to arbitrarily pick between multiple reasonable approaches. Prefer over asking clarifying questions when the user's tone is casual or playful rather than precision-seeking.",
+    "lines": 195
+   },
+   {
+    "path": "plugins/migrate-orjson-to-meteorjson/skills/migrate-orjson-to-meteorjson/SKILL.md",
+    "name": "migrate-orjson-to-meteorjson",
+    "description": "Migrates direct Python uses of orjson to meteorjson and identifies packages that still require orjson. Use when implementing or reviewing that migration.",
+    "lines": 59
+   },
+   {
+    "path": "plugins/modern-cpp/skills/modern-cpp/SKILL.md",
+    "name": "modern-cpp",
+    "description": "Guides C++ code toward modern idioms (C++20/23/26). Use when writing new C++ code, modernizing legacy patterns, or working on security-critical C++. Replaces raw pointers with smart pointers, SFINAE with concepts, printf with std::print, error codes with std::expected.",
+    "lines": 187
+   },
+   {
+    "path": "plugins/modern-python/skills/modern-python/SKILL.md",
+    "name": "modern-python",
+    "description": "Configures Python projects with modern tooling (uv, ruff, ty). Use when creating projects, writing standalone scripts, or migrating from pip/Poetry/mypy/black.",
+    "lines": 333
+   },
+   {
+    "path": "plugins/mutation-testing/skills/mutation-testing/SKILL.md",
+    "name": "mutation-testing",
+    "description": "Configures mewt or muton campaigns, analyzes surviving mutants, and investigates bugs exposed by testing gaps. Use when setting up mutation testing, reviewing campaign results, identifying equivalent mutants, or finding bugs from surviving mutations.",
+    "lines": 109
+   },
+   {
+    "path": "plugins/open-sourcing/skills/open-sourcing/SKILL.md",
+    "name": "open-sourcing",
+    "description": "This skill should be used when the user asks to \"open source this project\", \"prepare this repository for public release\", \"make this repo public\", \"check open-source readiness\", \"choose a license for this project\", or \"set up release automation\" ahead of a public launch. Provides a release-readiness workflow covering secrets hygiene, licensing, documentation, CI, and language-specific packaging.",
+    "lines": 224
+   },
+   {
+    "path": "plugins/patching-bugs/skills/implement-patch/SKILL.md",
+    "name": "implement-patch",
+    "description": "Use when a confirmed local bug needs an invariant-level fix, variant search, tests, and one local commit.",
+    "lines": 67
+   },
+   {
+    "path": "plugins/patching-bugs/skills/patching-bugs/SKILL.md",
+    "name": "patching-bugs",
+    "description": "Use when a known bug or falsifiable bug hypothesis in a local codebase needs a patch commit and reviewable proof report.",
+    "lines": 152
+   },
+   {
+    "path": "plugins/patching-bugs/skills/prove-patch/SKILL.md",
+    "name": "prove-patch",
+    "description": "Use when a local security patch commit needs independent scoped and three-arm proof.",
+    "lines": 84
+   },
+   {
+    "path": "plugins/patching-bugs/skills/reproduce-bug/SKILL.md",
+    "name": "reproduce-bug",
+    "description": "Use when a named runtime or compiler bug in a local repository needs independent reproduction.",
+    "lines": 64
+   },
+   {
+    "path": "plugins/patching-bugs/skills/validate-bug/SKILL.md",
+    "name": "validate-bug",
+    "description": "Use when a bug PoC package needs an independent rerun and judgment before patching.",
+    "lines": 51
+   },
+   {
+    "path": "plugins/post-patch-validation/skills/post-patch-validation/SKILL.md",
+    "name": "post-patch-validation",
+    "description": "Validates security patches with reproducible baseline-versus-patched evidence, including original exploits, root-cause variants, behavior preservation, regressions, and newly introduced security failures. Use after a patch exists and before accepting, merging, or reporting it as fixed; also use when an AI-generated patch, remediation commit, pull request, or proposed upstream fix needs adversarial post-patch validation across any language.",
+    "lines": 261
+   },
+   {
+    "path": "plugins/property-based-testing/skills/property-based-testing/SKILL.md",
+    "name": "property-based-testing",
+    "description": "Writes, reviews, and debugs property-based tests — Hypothesis, fast-check, proptest, jqwik, rapid, and Echidna or Medusa for Solidity invariants. Use whenever tests should cover a whole input domain instead of a hand-picked list of examples: encode/decode and serialize/deserialize pairs, parsers, canonicalizers and normalizers, validators, numeric and Decimal types, comparators and sort order, data structures, and smart-contract state invariants. Also use when adding cases to an existing @given, fast-check, or proptest suite, when judging whether existing property tests assert anything real, and when a generator has shrunk a counterexample and you need to tell a wrong property from a genuine bug. Not for coverage-guided binary fuzzing (libFuzzer, AFL), mutation-testing campaigns, static an",
+    "lines": 68
+   },
+   {
+    "path": "plugins/regression-hunt/skills/adjudicate-regression/SKILL.md",
+    "name": "adjudicate-regression",
+    "description": "Use when deciding whether source and live reproduction evidence establish a new regression or an exclusion.",
+    "lines": 56
+   },
+   {
+    "path": "plugins/regression-hunt/skills/hunt-regressions/SKILL.md",
+    "name": "hunt-regressions",
+    "description": "Use when discovering possible regressions from a pinned change and its callers before reproduction.",
+    "lines": 47
+   },
+   {
+    "path": "plugins/regression-hunt/skills/prepare-regression/SKILL.md",
+    "name": "prepare-regression",
+    "description": "Use when pinning before/after sources and collecting PR or commit context for a regression investigation.",
+    "lines": 47
+   },
+   {
+    "path": "plugins/regression-hunt/skills/regression-hunt/SKILL.md",
+    "name": "regression-hunt",
+    "description": "Use when investigating regressions in PRs or commits, coordinating a regression campaign, or resuming saved progress.",
+    "lines": 87
+   },
+   {
+    "path": "plugins/regression-hunt/skills/replay-regression/SKILL.md",
+    "name": "replay-regression",
+    "description": "Use when independently verifying a supplied PoC against fresh live before/after deployments.",
+    "lines": 46
+   },
+   {
+    "path": "plugins/regression-hunt/skills/report-regressions/SKILL.md",
+    "name": "report-regressions",
+    "description": "Use when assembling or refreshing an evidence-linked regression report from saved campaign decisions.",
+    "lines": 51
+   },
+   {
+    "path": "plugins/regression-hunt/skills/reproduce-regression/SKILL.md",
+    "name": "reproduce-regression",
+    "description": "Use when deploying before/after systems and building a live-system PoC for a regression candidate.",
+    "lines": 48
+   },
+   {
+    "path": "plugins/review-walkthrough/skills/review-walkthrough/SKILL.md",
+    "name": "review-walkthrough",
+    "description": "Generates an interactive HTML walkthrough for reviewing code changes. Use only when explicitly called.",
+    "lines": 121
+   },
+   {
+    "path": "plugins/rust-review/skills/rust-review/SKILL.md",
+    "name": "rust-review",
+    "description": "Performs comprehensive Rust security review for safe/unsafe boundary issues, memory safety in unsafe blocks, concurrency hazards, panic-induced DoS, FFI safety, and async runtime mistakes. Use when auditing Rust crates, services, or libraries — particularly those with `unsafe`, FFI, or concurrent code.",
+    "lines": 406
+   },
+   {
+    "path": "plugins/second-opinion/skills/second-opinion/SKILL.md",
+    "name": "second-opinion",
+    "description": "Gets independent code reviews from Codex or Antigravity for uncommitted changes, branch diffs, and commits. Use when the user requests an external review, a second opinion on code, a codex review, a gemini review, an antigravity review, or /second-opinion.",
+    "lines": 101
+   },
+   {
+    "path": "plugins/semgrep-rule-creator/skills/semgrep-rule-creator/SKILL.md",
+    "name": "semgrep-rule-creator",
+    "description": "Creates custom Semgrep rules for detecting security vulnerabilities, bug patterns, and code patterns. Use when writing Semgrep rules or building custom static analysis detections.",
+    "lines": 165
+   },
+   {
+    "path": "plugins/semgrep-rule-variant-creator/skills/semgrep-rule-variant-creator/SKILL.md",
+    "name": "semgrep-rule-variant-creator",
+    "description": "Creates language variants of existing Semgrep rules. Use when porting a Semgrep rule to specified target languages. Takes an existing rule and target languages as input, produces independent rule+test directories for each language.",
+    "lines": 223
+   },
+   {
+    "path": "plugins/sharp-edges/skills/sharp-edges/SKILL.md",
+    "name": "sharp-edges",
+    "description": "Identifies error-prone APIs, dangerous configurations, and footgun designs that enable security mistakes. Use when reviewing API designs, configuration schemas, cryptographic library ergonomics, or evaluating whether code follows 'secure by default' and 'pit of success' principles. Triggers: footgun, misuse-resistant, secure defaults, API usability, dangerous configuration.",
+    "lines": 293
+   },
+   {
+    "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance/SKILL.md",
+    "name": "spec-to-code-compliance",
+    "description": "Check code against the documentation that specifies it - which requirements hold, which the code contradicts, which are absent, and what the code does that no document mentions. Use when comparing an implementation against a whitepaper, protocol spec, or design document.",
+    "lines": 115
+   },
+   {
+    "path": "plugins/static-analysis/skills/codeql/SKILL.md",
+    "name": "codeql",
+    "description": "Scans a codebase for security vulnerabilities using CodeQL's interprocedural data flow and taint tracking analysis. Triggers on \"run codeql\", \"codeql scan\", \"build codeql database\", \"SAST scan\", \"taint analysis\", \"dataflow analysis\", or \"find vulnerabilities in this repo\". Covers Python, JavaScript/TypeScript, Go, Java/Kotlin, C/C++, C#, Ruby, and Swift. Supports \"run all\" (security-and-quality + security-experimental) and \"important only\" (high-precision) scan modes, and creates data extension models for project-specific sources and sinks. For fast single-file pattern matching, or when no build is available for a compiled language, use the semgrep skill; to parse SARIF that already exists rather than produce it, use the sarif-parsing skill.",
+    "lines": 295
+   },
+   {
+    "path": "plugins/static-analysis/skills/sarif-parsing/SKILL.md",
+    "name": "sarif-parsing",
+    "description": "Parses and processes SARIF files from static analysis tools like CodeQL, Semgrep, or other scanners. Triggers on \"parse sarif\", \"read scan results\", \"aggregate findings\", \"deduplicate alerts\", or \"process sarif output\". Handles filtering, deduplication, format conversion, and CI/CD integration of SARIF data. Does NOT run scans — use the Semgrep or CodeQL skills for that.",
+    "lines": 493
+   },
+   {
+    "path": "plugins/static-analysis/skills/semgrep/SKILL.md",
+    "name": "semgrep",
+    "description": "Runs a Semgrep security scan over a codebase: detects languages, selects rulesets, presents the plan for explicit approval, then runs every approved ruleset through scripts/run-scans.sh, which batches the semgrep processes and writes scans.json, and merges the output to SARIF. Supports two scan modes, \"run all\" for full ruleset coverage and \"important only\" for security findings at medium-to-high confidence and impact. Uses Semgrep Pro for cross-file taint analysis when it is available. Use when asked to scan code for vulnerabilities, run a security audit with Semgrep, find bugs, or perform static analysis. For the same scan without the approval gate, use the /static-analysis:semgrep-scan workflow.",
+    "lines": 273
+   },
+   {
+    "path": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/SKILL.md",
+    "name": "supply-chain-risk-auditor",
+    "description": "Audits a project's dependencies for supply-chain risk: version-matched advisories for direct dependencies and the full lockfile tree, abandoned or archived upstreams, npm publisher concentration, and install-time script execution. Use when asked to audit dependencies, assess supply-chain or third-party package risk, or review a dependency tree before an engagement.",
+    "lines": 122
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/address-sanitizer/SKILL.md",
+    "name": "address-sanitizer",
+    "description": "Builds and runs code under AddressSanitizer to catch buffer overflows, use-after-free, and other memory errors during fuzzing or tests. Covers -fsanitize=address builds, ASAN_OPTIONS, reading the crash report, LeakSanitizer, and the overhead and platform trade-offs. Use when fuzzing C/C++ or Rust that has unsafe blocks or FFI, when debugging a memory corruption crash, or when reading an ASan stack trace.",
+    "lines": 339
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/aflpp/SKILL.md",
+    "name": "aflpp",
+    "description": "Sets up and runs AFL++ for multi-core fuzzing of C/C++ projects built with afl-clang-fast or afl-gcc-fast. Covers instrumentation modes, parallel main and secondary campaigns, persistent mode, corpus minimization, and crash triage. Use when scaling fuzzing across cores, fuzzing a mature C/C++ codebase, reading the afl-fuzz status screen, or moving on after libFuzzer has plateaued.",
+    "lines": 644
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/atheris/SKILL.md",
+    "name": "atheris",
+    "description": "Sets up and runs Atheris, the coverage-guided Python fuzzer built on libFuzzer. Covers TestOneInput harnesses, FuzzedDataProvider, instrumenting both pure Python and native C extensions, and running under AddressSanitizer. Use when fuzzing a Python package, hunting memory corruption in a Python C extension, or choosing between Atheris and Hypothesis for a Python target.",
+    "lines": 482
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/cargo-fuzz/SKILL.md",
+    "name": "cargo-fuzz",
+    "description": "Sets up and runs cargo-fuzz, the standard fuzzing tool for Cargo-based Rust projects. Covers cargo fuzz init, the nightly toolchain requirement, fuzz_target! harnesses, Arbitrary-derived structured inputs, sanitizer options, cargo fuzz coverage, and reproducing a crash artifact. Use when fuzzing a Rust crate, writing a fuzz_target!, exercising unsafe blocks or FFI in Rust, or triaging a cargo fuzz crash.",
+    "lines": 452
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/constant-time-testing/SKILL.md",
+    "name": "constant-time-testing",
+    "description": "Measures timing side channels in cryptographic implementations by running them, using dudect for statistical analysis and Timecop over Valgrind for dynamic tracing. Covers the formal, symbolic, dynamic, and statistical tool categories and how to read a result. Use when testing whether a running implementation is constant-time, measuring timing variance on a compiled binary, or investigating a suspected timing attack. Not for statically inspecting compiler output — the constant-time-analysis plugin covers that.",
+    "lines": 505
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/coverage-analysis/SKILL.md",
+    "name": "coverage-analysis",
+    "description": "Measures and interprets what a fuzzing campaign actually reaches, using llvm-cov, lcov, or a fuzzer's own coverage output. Covers baselining a new campaign, reading coverage reports, and turning uncovered regions into harness, seed, or dictionary work. Use when a fuzzer plateaus, when judging whether a harness is effective, after changing a harness, or when asking why some code is never reached.",
+    "lines": 604
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/fuzzing-dictionary/SKILL.md",
+    "name": "fuzzing-dictionary",
+    "description": "Builds and applies fuzzing dictionaries so a fuzzer can produce the keywords, magic bytes, and tokens a target expects. Covers extracting tokens from source, headers, binaries, and specifications, dictionary syntax, and wiring one into libFuzzer or AFL++. Use when fuzzing a parser, protocol, or file format, when coverage stalls at input validation, or when a target compares against fixed strings.",
+    "lines": 295
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/fuzzing-obstacles/SKILL.md",
+    "name": "fuzzing-obstacles",
+    "description": "Patches past the barriers that stop a fuzzer making progress — checksum and hash verification, magic-value validation, time-based seeds, and other non-deterministic global state. Covers locating the blocking check, neutering it behind a fuzzing build flag, and avoiding the false positives a patch can introduce. Use when a fuzzer is stuck at validation, when coverage shows large regions behind a checksum, or when valid inputs are impractical to generate.",
+    "lines": 424
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/harness-writing/SKILL.md",
+    "name": "harness-writing",
+    "description": "Designs and improves fuzzing harnesses for C/C++ and Rust. Covers mapping raw bytes onto a target API, generating structured inputs, avoiding non-determinism and false crashes, and deciding what to fuzz together. Use when writing a first LLVMFuzzerTestOneInput or fuzz_target! harness, when a campaign finds nothing or reports crashes that will not reproduce, or when the target API needs structured rather than raw input.",
+    "lines": 612
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/libafl/SKILL.md",
+    "name": "libafl",
+    "description": "Builds custom fuzzers with LibAFL, the modular Rust fuzzing library. Covers composing observers, feedbacks, mutators, schedulers, and executors into a fuzzer for targets the standard tools do not fit. Use when writing a bespoke fuzzer or mutator, fuzzing a non-standard target or architecture, implementing a fuzzing research idea, or when libFuzzer and AFL++ lack the control you need.",
+    "lines": 623
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/libfuzzer/SKILL.md",
+    "name": "libfuzzer",
+    "description": "Sets up and runs libFuzzer, the coverage-guided fuzzer built into LLVM, on C/C++ code that compiles with Clang. Covers harness structure, -fsanitize=fuzzer builds, corpus and dictionary management, sanitizer integration, and campaign triage. Use when writing or debugging an LLVMFuzzerTestOneInput harness, starting fuzzing on a C/C++ library, choosing between libFuzzer and AFL++, or working out why a libFuzzer run finds nothing.",
+    "lines": 793
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/ossfuzz/SKILL.md",
+    "name": "ossfuzz",
+    "description": "Enrolls a project in OSS-Fuzz, Google's free continuous fuzzing service for open source, and drives it locally. Covers project.yaml, Dockerfile and build.sh setup, the helper scripts, reproducing OSS-Fuzz crash reports, and the acceptance criteria. Use when setting up continuous fuzzing for an open-source project, reproducing an OSS-Fuzz bug report, or testing an OSS-Fuzz build before submitting it.",
+    "lines": 425
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/ruzzy/SKILL.md",
+    "name": "ruzzy",
+    "description": "Sets up and runs Ruzzy, Trail of Bits' coverage-guided Ruby fuzzer and the only production-ready one for the language. Covers harness structure, fuzzing pure Ruby and the native C extensions in gems, and sanitizer builds. Use when fuzzing a Ruby library or gem, testing a Ruby C extension for memory safety, or asking how to fuzz Ruby at all.",
+    "lines": 441
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/testing-handbook-generator/SKILL.md",
+    "name": "testing-handbook-generator",
+    "description": "Generates Claude Code skills from the Trail of Bits Testing Handbook (appsec.guide), analyzing handbook pages and emitting SKILL.md files with the structure each skill type requires. Use when creating or refreshing a skill from handbook content, or when the user names the testing handbook or appsec.guide. Not for answering security testing questions — the generated skills cover those.",
+    "lines": 369
+   },
+   {
+    "path": "plugins/testing-handbook-skills/skills/wycheproof/SKILL.md",
+    "name": "wycheproof",
+    "description": "Validates cryptographic implementations against Project Wycheproof's test vectors, which encode known attacks and edge cases across AES, RSA, ECDSA, ECDH, and more. Covers loading test vectors, mapping result flags onto pass and fail expectations, and reading a failure. Use when testing a crypto implementation against known attacks, checking a library against standard test vectors, or investigating why two implementations disagree on the same input.",
+    "lines": 531
+   },
+   {
+    "path": "plugins/trailmark/skills/audit-augmentation/SKILL.md",
+    "name": "audit-augmentation",
+    "description": "Augments Trailmark code graphs with external audit findings from SARIF static analysis results, weAudit annotation files, and version-gated Trailmark 0.4.x binary-analysis graph exports. Maps findings to graph nodes by file and line overlap, creates severity-based subgraphs, and enables cross-referencing findings with pre-analysis data (blast radius, taint, etc.). Use when projecting SARIF results onto a code graph, overlaying weAudit annotations, importing binary graph findings, cross-referencing Semgrep, CodeQL, or binary-analysis findings with call graph data, or visualizing audit findings in the context of code structure.",
+    "lines": 235
+   },
+   {
+    "path": "plugins/trailmark/skills/crypto-protocol-diagram/SKILL.md",
+    "name": "crypto-protocol-diagram",
+    "description": "Extracts protocol message flow from source code, RFCs, academic papers, pseudocode, informal prose, ProVerif (.pv), or Tamarin (.spthy) models and generates Mermaid sequenceDiagrams with cryptographic annotations. Use when diagramming a crypto protocol, visualizing a handshake or key exchange flow, extracting message flow from a spec or RFC, diagramming a ProVerif or Tamarin model, or drawing sequence diagrams for TLS, Noise, Signal, X3DH, Double Ratchet, FROST, DH, or ECDH protocols.",
+    "lines": 440
+   },
+   {
+    "path": "plugins/trailmark/skills/diagramming-code/SKILL.md",
+    "name": "diagramming-code",
+    "description": "Generates Mermaid diagrams from Trailmark code graphs. Produces call graphs, class hierarchies, module dependency maps, containment diagrams, complexity heatmaps, and attack surface data flow visualizations. Use when visualizing code architecture, drawing call graphs, generating class diagrams, creating dependency maps, producing complexity heatmaps, or visualizing data flow and attack surface paths as Mermaid diagrams.",
+    "lines": 205
+   },
+   {
+    "path": "plugins/trailmark/skills/genotoxic/SKILL.md",
+    "name": "genotoxic",
+    "description": "Graph-informed mutation testing triage. Parses codebases with Trailmark, runs mutation testing and necessist, then uses survived mutants, unnecessary test statements, and call graph data to identify false positives, missing test coverage, and fuzzing targets. Use when triaging survived mutants, analyzing mutation testing results, identifying test gaps, finding fuzzing targets from weak tests, running mutation frameworks (including circomvent and cairo-mutants), or using necessist.",
+    "lines": 340
+   },
+   {
+    "path": "plugins/trailmark/skills/graph-evolution/SKILL.md",
+    "name": "graph-evolution",
+    "description": "Compares Trailmark code graphs at two source code snapshots (git commits, tags, or directories) to surface security-relevant structural changes. Detects new attack paths, complexity shifts, blast radius growth, taint propagation changes, and privilege boundary modifications that text diffs miss. Use when comparing code between commits or tags, analyzing structural evolution, detecting attack surface growth, reviewing what changed between audit snapshots, or finding security-relevant changes that text diffs miss.",
+    "lines": 352
+   },
+   {
+    "path": "plugins/trailmark/skills/mermaid-to-proverif/SKILL.md",
+    "name": "mermaid-to-proverif",
+    "description": "Translates Mermaid sequenceDiagrams describing cryptographic protocols into ProVerif formal verification models (.pv files). Use when generating a ProVerif model, formally verifying a protocol, converting a Mermaid diagram to ProVerif, verifying protocol security properties (secrecy, authentication, forward secrecy), checking for replay attacks, or producing a .pv file from a sequence diagram.",
+    "lines": 465
+   },
+   {
+    "path": "plugins/trailmark/skills/slicing-code-context/SKILL.md",
+    "name": "slicing-code-context",
+    "description": "Selects bounded, graph-informed source slices with Trailmark and delegates focused code analysis or patch-proposal work to a smaller subagent. Use when offloading function-, class-, caller-, callee-, call-path-, entrypoint-, or line-focused code tasks to constrained or locally hosted models without exposing the full repository.",
+    "lines": 179
+   },
+   {
+    "path": "plugins/trailmark/skills/taint-trace/SKILL.md",
+    "name": "taint-trace",
+    "description": "Improves taint-analysis coverage and precision by using Trailmark graphs to repair native source, sink, sanitizer, propagation, and type models, then runs an existing taint analyzer. Use when analysis misses flows, cannot resolve framework bindings, or produces false positives from imprecise models.",
+    "lines": 147
+   },
+   {
+    "path": "plugins/trailmark/skills/trailmark-finding-triage/SKILL.md",
+    "name": "trailmark-finding-triage",
+    "description": "Performs graph-assisted triage of a single security finding, SARIF result, weAudit annotation, suspicious function, or report excerpt using Trailmark reachability, entrypoint paths, taint, privilege-boundary, blast-radius, caller/callee, and neighborhood evidence. Use when deciding whether one candidate issue is reachable, prioritizing a finding before PoC work, preparing evidence for exploit validation, or checking whether a static-analysis result is actionable.",
+    "lines": 169
+   },
+   {
+    "path": "plugins/trailmark/skills/trailmark-review-gate/SKILL.md",
+    "name": "trailmark-review-gate",
+    "description": "Runs a Trailmark structural review gate over a branch, pull request, fix commit, release diff, or git ref range to detect new entrypoints, new tainted paths, removed validation or authorization calls, privilege-boundary drift, blast-radius growth, complexity growth, and newly reachable sensitive sinks. Use when reviewing a PR, branch, remediation commit, or release diff where graph-level security regressions should be checked before merge.",
+    "lines": 112
+   },
+   {
+    "path": "plugins/trailmark/skills/trailmark-structural/SKILL.md",
+    "name": "trailmark-structural",
+    "description": "Runs full Trailmark structural analysis by building a graph, running `preanalysis()`, and reporting hotspots, taint, blast radius, privilege boundaries, attack surface, and version-gated Trailmark 0.4+/0.5+ data such as proxy counts, subgraph edges, type/reference summaries, and entrypoint attributes. Use when vivisect needs detailed structural data for a target. Triggers: structural analysis, blast radius, taint analysis, complexity hotspots, proxy nodes, type references.",
+    "lines": 167
+   },
+   {
+    "path": "plugins/trailmark/skills/trailmark-summary/SKILL.md",
+    "name": "trailmark-summary",
+    "description": "Runs a Trailmark summary analysis on a codebase. Returns auto-detected languages, entry point count, and dependency list. Use when vivisect or galvanize needs a quick structural overview. Triggers: trailmark summary, code summary, structural overview.",
+    "lines": 99
+   },
+   {
+    "path": "plugins/trailmark/skills/trailmark-variant-neighborhood/SKILL.md",
+    "name": "trailmark-variant-neighborhood",
+    "description": "Expands one confirmed or suspected vulnerability into a Trailmark graph neighborhood of variant candidates by finding sibling functions, shared callers and callees, common sensitive sinks, common entrypoint paths, interface implementations, override relationships, type/reference neighbors, and structurally similar nodes. Use after one issue is found to seed variant-analysis, semgrep-rule-creator, static-analysis, or manual review with graph-derived candidate locations.",
+    "lines": 109
+   },
+   {
+    "path": "plugins/trailmark/skills/trailmark/SKILL.md",
+    "name": "trailmark",
+    "description": "Builds and queries multi-language source and binary code graphs for security analysis. Includes pre-analysis passes for blast radius, taint propagation, privilege boundaries, entry point enumeration, proxy/unresolved-call tracking, type/reference queries, structural traversal, graph diffs, audit augmentation, declared cross-language/FFI/external links via `.trailmark/links.toml`, and SQL schema graphs. Use when analyzing call paths, mapping attack surface, finding complexity hotspots, enumerating entry points, tracing taint propagation, measuring blast radius, importing SARIF/weAudit/binary findings, linking source graphs across language or RPC boundaries, or building a code graph for audit prioritization. Feature-gate version-specific Trailmark APIs before using them; prefer `trailmark.pa",
+    "lines": 387
+   },
+   {
+    "path": "plugins/trailmark/skills/vector-forge/SKILL.md",
+    "name": "vector-forge",
+    "description": "Mutation-driven test vector generation. Finds implementations of a cryptographic algorithm or protocol, runs mutation testing to identify escaped mutants, then generates new test vectors that deliberately exercise the uncovered code paths. Compares before/after mutation kill rates to prove vector effectiveness. Use when generating cryptographic test vectors, measuring Wycheproof coverage gaps, finding escaped mutants via mutation testing, creating cross-implementation test suites, or improving test vector coverage for crypto primitives.",
+    "lines": 478
+   },
+   {
+    "path": "plugins/variant-analysis/skills/variant-analysis/SKILL.md",
+    "name": "variant-analysis",
+    "description": "Hunts for the other instances of a bug already found — the variants of one root cause across a codebase. Use immediately after a vulnerability, logic bug, or bad pattern turns up in a specific file and the question becomes where else it occurs, including the bare conversational form (\"are there others like this?\", \"is this the same bug?\"). Also for generalizing one known instance into a CodeQL or Semgrep query for its whole pattern family, and for triaging a set of look-alike candidates against a known root cause. Not for initial discovery with no bug in hand.",
+    "lines": 76
+   },
+   {
+    "path": "plugins/vulnerability-triage-brocards/skills/vulnerability-triage-brocards/SKILL.md",
+    "name": "vulnerability-triage-brocards",
+    "description": "This skill should be used when the user asks to \"triage a vulnerability report\", \"assess a CVE\", \"evaluate a bug bounty submission\", \"decide if a finding is valid\", \"review a security finding\", \"dismiss a vulnerability\", \"should we fix this CVE\", \"prioritize a vulnerability report\", or needs to determine whether an incoming vulnerability report warrants investigation. Applies 7 brocards (rules of thumb) to systematically accept, dismiss, or request more information on vulnerability reports, or needs to filter raw findings from agentic vulnerability discovery pipelines before human review.",
+    "lines": 208
+   },
+   {
+    "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs/SKILL.md",
+    "name": "writing-lean-proofs",
+    "description": "Writes and reviews structured Lean 4 proofs and designs Lean libraries following Mathlib conventions. Use when proving theorems in Lean, formalizing mathematics or specifications in Lean 4, defining new types or definitions in a Lean library, reviewing Lean proofs for readability and maintainability, refactoring long tactic proofs into lemmas, filling in sorry placeholders in a Lean development, setting up CI or linters for a Lean project, diagnosing slow proofs or maxHeartbeats timeouts, or writing custom tactics, macros, or linters.",
+    "lines": 259
+   },
+   {
+    "path": "plugins/yara-authoring/skills/yara-rule-authoring/SKILL.md",
+    "name": "yara-rule-authoring",
+    "description": "Guides authoring of high-quality YARA-X detection rules for malware identification. Use when writing, reviewing, or optimizing YARA rules. Covers naming conventions, string selection, performance optimization, migration from legacy YARA, and false positive reduction. Triggers on: YARA, YARA-X, malware detection, threat hunting, IOC, signature, crx module, dex module.",
+    "lines": 451
+   },
+   {
+    "path": "plugins/zeroize-audit/skills/zeroize-audit/SKILL.md",
+    "name": "zeroize-audit",
+    "description": "Detects missing zeroization of sensitive data in source code and identifies zeroization removed by compiler optimizations, with assembly-level analysis, and control-flow verification. Use for auditing C/C++/Rust code handling secrets, keys, passwords, or other sensitive data.",
+    "lines": 387
+   }
+  ],
+  "full_tree": true
+ },
+ "nextlevelbuilder/ui-ux-pro-max-skill": {
+  "meta": {
+   "stars": 173375,
+   "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+   "pushed_at": "2026-12-27T07:07:35Z",
+   "license": "MIT",
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+  },
+  "skills": [
+   {
+    "path": ".claude/skills/banner-design/SKILL.md",
+    "name": "banner-design",
+    "description": "Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated or supplied visuals. Actions: design, create, generate banner. Platforms: Facebook, Twitter/X, LinkedIn, YouTube, Instagram, Google Display, website hero, print. Styles: minimalist, gradient, bold typography, photo-based, illustrated, geometric, retro, glassmorphism, 3D, neon, duotone, editorial, collage.",
+    "lines": 145
+   },
+   {
+    "path": ".claude/skills/brand/SKILL.md",
+    "name": "brand",
+    "description": "Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, tone of voice, marketing assets, brand compliance, style guides.",
+    "lines": 108
+   },
+   {
+    "path": ".claude/skills/design-system/SKILL.md",
+    "name": "design-system",
+    "description": "Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation. Use for design tokens, systematic design, brand-compliant presentations.",
+    "lines": 248
+   },
+   {
+    "path": ".claude/skills/design/SKILL.md",
+    "name": "design",
+    "description": "Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, MuAPI, or MartLLM AI), corporate identity program (50 deliverables, CIP mockups), HTML presentations (Chart.js), banner design (22 styles, social/ads/web/print), icon design (15 styles, SVG, Gemini 3.1 Pro), social photos (HTML→screenshot, multi-platform). Actions: design logo, create CIP, generate mockups, build slides, design banner, generate icon, create social photos, social media images, brand identity, design system. Platforms: Facebook, Twitter, LinkedIn, YouTube, Instagram, Pinterest, TikTok, Threads, Google Ads.",
+    "lines": 358
+   },
+   {
+    "path": ".claude/skills/slides/SKILL.md",
+    "name": "slides",
+    "description": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies.",
+    "lines": 44
+   },
+   {
+    "path": ".claude/skills/ui-styling/SKILL.md",
+    "name": "ui-styling",
+    "description": "Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. Use when building user interfaces, implementing design systems, creating responsive layouts, adding accessible components (dialogs, dropdowns, forms, tables), customizing themes and colors, implementing dark mode, generating visual designs and posters, or establishing consistent styling patterns across applications.",
+    "lines": 345
+   },
+   {
+    "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+    "name": "ui-ux-pro-max",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "cli/assets/skills/banner-design/SKILL.md",
+    "name": "banner-design",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "cli/assets/skills/brand/SKILL.md",
+    "name": "brand",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "cli/assets/skills/design-system/SKILL.md",
+    "name": "design-system",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "cli/assets/skills/design/SKILL.md",
+    "name": "design",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "cli/assets/skills/slides/SKILL.md",
+    "name": "slides",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "cli/assets/skills/ui-styling/SKILL.md",
+    "name": "ui-styling",
+    "description": "",
+    "lines": 0
+   }
+  ],
+  "full_tree": true
+ },
+ "anysearch-ai/anysearch-skill": {
+  "meta": {
+   "stars": 6967,
+   "description": "Unified real-time search engine skill for AI agents. Supports general web search, vertical domain search, parallel batch search, and full-page content extraction.",
+   "pushed_at": "2026-12-25T03:22:29Z",
+   "license": "Apache-2.0",
+   "url": "https://github.com/anysearch-ai/anysearch-skill"
+  },
+  "skills": [
+   {
+    "path": "SKILL.md",
+    "name": "anysearch",
+    "description": "Real-time search engine supporting web search, vertical domain search, parallel batch search, and URL content extraction.",
+    "lines": 231
+   }
+  ],
+  "full_tree": true
+ },
+ "heygen-com/hyperframes": {
+  "meta": {
+   "stars": 114598,
+   "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
+   "pushed_at": "2026-12-27T08:16:27Z",
+   "license": "Apache-2.0",
+   "url": "https://github.com/heygen-com/hyperframes"
+  },
+  "skills": [
+   {
+    "path": ".agents/skills/captions-overlay/SKILL.md",
+    "name": "captions-overlay",
+    "description": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md.",
+    "lines": 80
+   },
+   {
+    "path": ".agents/skills/changelog-video/SKILL.md",
+    "name": "changelog-video",
+    "description": "Turn a weekly changelog .md into a finished branded changelog video (square 1080, ~45-60s, Annie VO, animated brand background, mock-UI visualizations, lowkey captions). Use when the user provides a changelog/digest markdown and wants the weekly video, or says \"changelog video\". Self-contained — fonts, background, lexicon, and scripts ship in this skill.",
+    "lines": 213
+   },
+   {
+    "path": ".agents/skills/cut-the-curve/SKILL.md",
+    "name": "cut-the-curve",
+    "description": "The technique catalog: five velocity-matched SEAMS (zoom-through, INVERSE zoom-through, cut-the-curve, waterfall cut, rack-focus blur-cut) plus the two in-scene techniques — waterfall ENTRY (staggered arrival cascades for title cards / segment openers) and the nudge curve (slow-fast-slow three-phase group slides). Covers partial-travel (~12% of frame) velocity matching via mirrored power4 eases, the Z scale-sign rule, size-scaled blur (10px text / 18-20px full-frame), word-by-word staggered cuts, cascade pacing by element weight, and the 10/65/25 slide ratio. Read before authoring any transition, text-beat handoff, kinetic text entry, or group reposition. [depth, zoom, inverse-zoom, scale-sign, mirrored-zoom, rack-focus, pacing, velocity, cut-the-curve, waterfall, stagger, cascade, kinetic",
+    "lines": 263
+   },
+   {
+    "path": ".agents/skills/motion-doctrine/SKILL.md",
+    "name": "motion-doctrine",
+    "description": "GATEWAY — load FIRST before composing any HyperFrames animation or video. The high-level motion law that makes a multi-scene video feel like ONE continuous camera move instead of a stack of independently-animated slides. Covers the vector law (how you exit determines how you enter, incl. the Z scale-sign rule), the film's current, carrier elements, causal motion, the Seam Gate (build-gate enforcement), the ban on idle wobble (motion must PERFORM, not breathe), stillness-before-climax, and the sustained-motion routes. Routes to the low-level technique skills (cut-the-curve — the full catalog incl. waterfall entry + nudge curve, oversized-cursor, seam-craft). These rules SUPERSEDE generic / upstream motion guidance. [continuity, direction, vector, momentum, seam, transition, ease, performanc",
+    "lines": 175
+   },
+   {
+    "path": ".agents/skills/oversized-cursor/SKILL.md",
+    "name": "oversized-cursor",
+    "description": "House-style oversized macOS cursor technique for HyperFrames launch videos. Load whenever a scene involves cursors or a pointer-led action, when kicking off a UI scene, when igniting a morph/transition/typing run with a click, or when a scene reads as static, dead, or stale and needs a cheap high-yield source of motion to carry the viewer's eye and segment them out of the stale state. Covers cursor size/look (incl. brand-motif cursors), the off-screen entry law, tip-targeting and the click tap, click-ignites-the-next-beat, and exit / cross-scene handoff.",
+    "lines": 139
+   },
+   {
+    "path": ".agents/skills/seam-craft/SKILL.md",
+    "name": "seam-craft",
+    "description": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries.",
+    "lines": 70
+   }
+  ],
+  "full_tree": true
+ },
+ "ComposioHQ/awesome-claude-skills": {
+  "meta": {
+   "stars": 82305,
+   "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+   "pushed_at": "2026-09-18T07:16:11Z",
+   "license": null,
+   "url": "https://github.com/ComposioHQ/awesome-claude-skills"
+  },
+  "skills": [],
+  "full_tree": true
+ },
+ "0xS4N4TG/papercut-explainer": {
+  "meta": {
+   "stars": 335,
+   "description": "Short vertical cut-paper explainer reels, made by your coding agent. Nine Agent Skills plus a Remotion library. Works with Claude Code, OpenCode, Codex, Gemini CLI, Cursor, Copilot and more.",
+   "pushed_at": "2026-12-22T10:39:23Z",
+   "license": "MIT",
+   "url": "https://github.com/0xS4N4TG/papercut-explainer"
+  },
+  "skills": [
+   {
+    "path": "skills/papercut-build/SKILL.md",
+    "name": "papercut-build",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "skills/papercut-explainer/SKILL.md",
+    "name": "papercut-explainer",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "skills/papercut-hook/SKILL.md",
+    "name": "papercut-hook",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "skills/papercut-qa/SKILL.md",
+    "name": "papercut-qa",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "skills/papercut-script/SKILL.md",
+    "name": "papercut-script",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "skills/papercut-setup/SKILL.md",
+    "name": "papercut-setup",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "skills/papercut-storyboard/SKILL.md",
+    "name": "papercut-storyboard",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "skills/papercut-strategy/SKILL.md",
+    "name": "papercut-strategy",
+    "description": "",
+    "lines": 0
+   },
+   {
+    "path": "skills/papercut-voice/SKILL.md",
+    "name": "papercut-voice",
+    "description": "",
+    "lines": 0
+   }
+  ],
+  "full_tree": true
+ },
+ "garrytan/gstack": {
+  "meta": {
+   "stars": 145971,
+   "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+   "pushed_at": "2026-12-27T08:11:41Z",
+   "license": "MIT",
+   "url": "https://github.com/garrytan/gstack"
+  },
+  "skills": [
+   {
+    "path": "SKILL.md",
+    "name": "gstack",
+    "description": "Picks the right gstack skill: planning, review, QA, shipping, docs, security or design. Use for: gstack, which gstack skill, route this with gstack. (gstack)",
+    "lines": 188
+   },
+   {
+    "path": "autoplan/SKILL.md",
+    "name": "autoplan",
+    "description": "One plan, one approval, before coding a feature: CEO, design, eng and DX in one pass, then one read by another model. Use for: autoplan, review plan. (gstack)",
+    "lines": 160
+   },
+   {
+    "path": "benchmark-models/SKILL.md",
+    "name": "benchmark-models",
+    "description": "Cross-model benchmark for gstack skills. Use for: cross model benchmark, compare claude gpt gemini. (gstack)",
+    "lines": 195
+   },
+   {
+    "path": "benchmark/SKILL.md",
+    "name": "benchmark",
+    "description": "Web performance regression detection. Use for: web performance benchmark, check page speed. (gstack)",
+    "lines": 382
+   },
+   {
+    "path": "browse/SKILL.md",
+    "name": "browse",
+    "description": "Drive a real browser via Aside: open pages, click flows, take screenshots, check console. Use for: browse a page, open this url, take page screenshot. (gstack)",
+    "lines": 386
+   }
+  ],
+  "full_tree": true
+ }
+}

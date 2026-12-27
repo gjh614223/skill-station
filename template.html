@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Station · 技能展示与协同装配板</title>
+<style>
+:root{
+  --paper:#f4f1ea; --surface:#fbfaf7; --ink:#14161a; --ink2:#5b6068;
+  --accent:#c92f19; --accent-dark:#ff6247; --rule:#d6d0c4; --dark:#14161a;
+  --ok:#1c7a4b; --warn:#9c5b00;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* HERO — full-bleed ink, extreme scale contrast */
+.hero{background:var(--dark);color:var(--paper);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;opacity:.08;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,transparent 0 22px,var(--paper) 22px 23px)}
+.hero-top{max-width:1400px;margin:0 auto;padding:22px 36px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--paper);display:flex;align-items:center;gap:10px}
+.brand i{display:inline-block;width:10px;height:10px;background:var(--accent-dark);font-style:normal}
+.hero-main{max-width:1400px;margin:0 auto;padding:44px 36px 56px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:40px;align-items:end;position:relative}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--accent-dark);text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(46px,6.8vw,94px);font-weight:800;line-height:.98;letter-spacing:-.045em;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--accent-dark)}
+.hero-lead{font-size:clamp(15px,1.35vw,18px);line-height:1.6;color:#d9d5cc;max-width:760px;margin:0 0 26px}
+.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn-primary{appearance:none;border:2px solid var(--accent-dark);background:var(--accent-dark);color:var(--ink);
+  padding:11px 22px;font-size:14px;font-weight:750;cursor:pointer;transition:transform .22s cubic-bezier(.22,1,.36,1),background .2s,border-color .2s}
+.btn-primary:hover{background:#ff7b62;border-color:#ff7b62}
+.btn-primary:active{transform:scale(.96)}
+.btn-primary:disabled{opacity:.6;cursor:wait}
+.btn-ghost{appearance:none;border:1px solid #6b6a66;background:transparent;color:var(--paper);padding:11px 18px;font-size:14px;cursor:pointer;transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:var(--paper);color:#fff}
+.lang-switch{display:inline-flex;border:1px solid #6b6a66;padding:2px;gap:2px}
+.lang-switch button{appearance:none;background:transparent;border:0;color:#c8c4ba;font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:6px 10px;cursor:pointer;transition:background .2s,color .2s}
+.lang-switch button.on{background:var(--paper);color:var(--ink);font-weight:750}
+.lang-switch button:hover:not(.on){color:#fff}
+.hero-stats{display:grid;gap:0;border-top:2px solid var(--paper)}
+.hstat{padding:12px 0;border-bottom:1px solid #3b3d42;display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.hstat b{font-size:clamp(34px,4.2vw,58px);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.hstat span{font-size:12px;color:#c8c4ba;text-align:right}
+.hstat:first-child b{color:var(--accent-dark)}
+.upd-msg{font-size:12px;color:#c8c4ba;max-width:340px}
+
+/* NAV */
+.topnav{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:2px solid var(--ink)}
+.topnav-in{max-width:1400px;margin:0 auto;padding:0 36px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.topnav button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:13px 0 11px;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer;margin-bottom:-2px;transition:color .18s,border-color .18s}
+.topnav button:hover{color:var(--ink)}
+.topnav button.active{color:var(--ink);border-bottom-color:var(--accent)}
+.topnav .nav-note{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+
+.wrap{max-width:1400px;margin:0 auto;padding:34px 36px 160px}
+section{display:none}
+section.active{display:block}
+h2{font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;font-weight:750;letter-spacing:-.02em;margin:34px 0 10px}
+p.lead{color:var(--ink2);margin:0 0 24px;max-width:980px;font-size:14px}
+
+/* Staggered reveal (#03) */
+.reveal{animation:rise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* THREE-LINE TABLES — preserved strictly */
+table.three{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin:0 0 26px;table-layout:fixed}
+table.three th,table.three td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);word-wrap:break-word;overflow-wrap:anywhere}
+table.three th{font-weight:750;border-bottom:1px solid var(--ink);font-size:12.5px;letter-spacing:.02em}
+table.three tr:last-child td{border-bottom:0}
+table.three td.small,table.three th.small{font-size:12px;color:var(--ink2)}
+table.three strong{color:var(--accent)}
+code,.mono{font-family:var(--mono);font-size:12px}
+code{background:#eae5da;padding:1px 4px}
+.col-11{width:11%}.col-13{width:13%}.col-15{width:15%}.col-18{width:18%}.col-20{width:20%}.col-24{width:24%}.col-30{width:30%}.col-35{width:35%}.col-auto{width:auto}
+
+.badge{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid var(--rule);color:var(--ink2);background:var(--surface);white-space:nowrap}
+.badge.installed{border-color:var(--ink);color:var(--ink);font-weight:650}
+.badge.builtin{border-color:#9a9588;color:#4b4943}
+.badge.github{border-color:var(--accent);color:var(--accent);font-weight:650}
+.note{font-size:12.5px;color:var(--ink2);border-left:3px solid var(--accent);padding:6px 0 6px 14px;margin:8px 0 24px}
+.note strong{color:var(--ink)}
+.callout{background:var(--surface);border:2px solid var(--ink);padding:18px 22px;margin:0 0 28px}
+.callout .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.callout p{margin:6px 0 0}
+
+/* BUNDLES — synergy, editorial rows with Card Spotlight (#02) */
+.bundles{display:grid;gap:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin:0 0 28px}
+.bundle{position:relative;padding:26px 26px 24px;border-bottom:1px solid var(--ink);background:var(--surface);overflow:hidden;--mx:-999px;--my:-999px}
+.bundle:last-child{border-bottom:0}
+.bundle:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease-out;
+  background:radial-gradient(180px circle at var(--mx) var(--my),rgba(201,47,25,.16),transparent 72%)}
+.bundle:hover:before{opacity:1}
+.bundle-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;position:relative}
+.bundle-num{font-size:clamp(38px,5vw,64px);font-weight:800;letter-spacing:-.06em;line-height:.9;color:var(--accent);min-width:66px}
+.bundle-title{font-size:clamp(19px,2vw,26px);font-weight:800;letter-spacing:-.03em;margin:0 0 6px}
+.bundle-tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink2);text-transform:uppercase}
+.bundle-synergy{margin:8px 0 16px;max-width:860px;color:var(--ink2);font-size:13.5px;position:relative}
+.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;position:relative}
+.chain-item{appearance:none;border:1px solid var(--ink);background:var(--paper);padding:4px 9px;font-family:var(--mono);font-size:12px;cursor:pointer;transition:transform .18s ease-out,background .18s}
+.chain-item:hover{transform:translateY(-2px);background:#ece6d9}
+.chain-item.gh{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+.chain-arrow{font-weight:750;color:var(--accent);font-size:14px;margin:0 2px}
+.btn-install{appearance:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;transition:transform .18s ease-out,background .18s}
+.btn-install:hover{background:var(--accent);border-color:var(--accent)}
+.btn-install:active{transform:scale(.96)}
+.btn-install:disabled{opacity:.55;cursor:wait}
+.btn-mini{appearance:none;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:3px 8px;font-size:11.5px;font-weight:700;cursor:pointer;transition:background .18s,color .18s}
+.btn-mini:hover{background:var(--accent);color:var(--paper)}
+.btn-mini:disabled{opacity:.55;cursor:wait}
+
+/* CATALOG */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:14px}
+input[type=text],select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--ink2);padding:7px 10px;outline:none}
+input[type=text]:focus,select:focus{border-color:var(--accent)}
+input[type=text]{min-width:240px;flex:1;max-width:400px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;background:var(--surface);border:1px solid var(--rule);padding:4px 10px;font:inherit;font-size:12px;color:var(--ink2);cursor:pointer;transition:background .18s,color .18s}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.count{font-family:var(--mono);font-size:12px;color:var(--ink2);margin:0 0 10px}
+table#catalogTable tbody tr{cursor:pointer;transition:background .18s}
+table#catalogTable tbody tr:hover{background:#eee9de}
+.summary-line{color:var(--ink2);font-size:12px;display:block;margin-top:2px}
+.tagrow{display:flex;gap:4px;flex-wrap:wrap}
+.more-btn{appearance:none;background:var(--surface);border:2px solid var(--ink);padding:8px 18px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin:4px 0 20px}
+.more-btn:hover{background:var(--ink);color:var(--paper)}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.subnav button{appearance:none;background:var(--surface);border:1px solid var(--ink);padding:6px 13px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.subnav button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+ol.cites{padding-left:22px;font-size:13px;color:var(--ink2);margin:0 0 24px}
+ol.cites li{margin:0 0 8px}
+
+/* DRAWER */
+.backdrop{position:fixed;inset:0;background:rgba(20,22,26,.32);display:none;z-index:40}
+.backdrop.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(580px,94vw);background:var(--surface);border-left:3px solid var(--ink);box-shadow:-12px 0 40px rgba(0,0,0,.16);transform:translateX(105%);transition:transform .3s cubic-bezier(.22,1,.36,1);z-index:50;overflow:auto;padding:26px 30px 60px}
+.drawer.open{transform:translateX(0)}
+.drawer .close{float:right;appearance:none;background:none;border:0;font:inherit;font-size:24px;cursor:pointer;color:var(--ink)}
+.raw{white-space:pre-wrap;font-size:12.5px;color:var(--ink);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0;background:var(--paper)}
+.cmd{display:flex;align-items:center;gap:8px;background:#eae5da;padding:8px 10px;font-size:12px;margin:6px 0 14px;overflow:auto}
+.cmd button{appearance:none;border:1px solid var(--ink);background:var(--surface);font:inherit;font-size:11px;padding:2px 7px;cursor:pointer;white-space:nowrap}
+.kv{font-size:12.5px;color:var(--ink2);margin:4px 0}
+.kv b{color:var(--ink)}
+.drawer .btn-install{margin:8px 0 16px;width:100%}
+
+/* DYNAMIC ACTION DOCK (#08 Glass Dock) */
+.dock-wrap{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;z-index:35;pointer-events:none}
+.dock{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:8px 12px;
+  background:rgba(20,22,26,.82);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.22);border-radius:24px;
+  box-shadow:0 14px 40px rgba(20,22,26,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.dock-item{appearance:none;background:none;border:0;color:#e8e4dc;padding:7px 13px;border-radius:16px;font-size:12.5px;font-weight:650;cursor:pointer;
+  transform:scale(1);transform-origin:center bottom;transition:transform .26s cubic-bezier(.22,1,.36,1),background .2s,color .2s;white-space:nowrap}
+.dock-item:hover{background:rgba(255,255,255,.12);color:#fff}
+.dock-item.active{color:var(--accent-dark)}
+.dock-item.active:after{content:"";display:block;width:5px;height:5px;background:var(--accent-dark);border-radius:50%;margin:2px auto 0}
+.dock-sep{width:1px;height:22px;background:rgba(255,255,255,.22);margin:0 4px}
+.dock-item.dock-update{background:var(--accent-dark);color:var(--ink)}
+.dock-item.dock-update:hover{background:#ff7b62;color:var(--ink)}
+.dock-item.dock-lang{font-family:var(--mono);letter-spacing:.06em;border:1px solid rgba(255,255,255,.28)}
+
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);
+  border-left:4px solid var(--accent-dark);padding:10px 16px;font-size:13px;z-index:60;opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s ease-out;max-width:min(680px,92vw)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{border-left-color:#ff4422}
+
+@media(max-width:900px){
+  .hero-main{grid-template-columns:1fr;padding:30px 18px 40px;gap:26px}
+  .hero-top,.wrap,.topnav-in{padding-left:18px;padding-right:18px}
+  .topnav{gap:18px}.topnav .nav-note{display:none}
+  .col-11,.col-13,.col-15,.col-18,.col-20,.col-24,.col-30,.col-35{width:auto}
+  .dock{gap:2px;padding:6px 8px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .dock-item{padding:6px 8px;font-size:11.5px}
+  .dock .dock-hide{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{animation:none}.bundle:before{display:none}
+  .dock-item,.btn-primary,.btn-install,.btn-mini,.chain-item,.drawer{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top">
+    <div class="brand" data-i18n="brand"><i></i>SKILL STATION / 技能展示与协同装配板</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div class="lang-switch" role="group" aria-label="Language / 语言" id="langSwitch">
+        <button type="button" data-lang="zh-CN" class="on">中文</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button class="btn-primary magnetic" id="updateBtn" data-i18n="updateBtn">一键更新内容</button>
+    </div>
+  </div>
+  <div class="hero-main">
+    <div>
+      <p class="kicker">INSTALLED · BUILT-IN · GITHUB</p>
+      <h1 class="reveal" style="--i:0" data-i18n-html="heroTitle">把技能<br>装配成<em>战斗力</em></h1>
+      <p class="hero-lead reveal" style="--i:1" data-i18n="heroLead">本机已安装技能、WorkBuddy 内置能力与 GitHub 公开技能的完整清单。按场景看协同链路，横向对比同类差异，并一键安装缺失技能。</p>
+      <div class="hero-actions reveal" style="--i:2">
+        <button class="btn-ghost" data-goto="bundles" data-i18n="gotoBundles">查看协同链路 ↓</button>
+        <span class="upd-msg" id="updateMsg"></span>
+      </div>
+    </div>
+    <div class="hero-stats reveal" style="--i:3">
+      <div class="hstat"><b id="heroInstalled">—</b><span data-i18n="hInstalled">本机已安装技能</span></div>
+      <div class="hstat"><b id="heroMissing">—</b><span data-i18n="hMissing">GitHub 未安装</span></div>
+      <div class="hstat"><b id="heroBundles">—</b><span data-i18n="hBundles">协同装配链路</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" id="mainNav">
+  <div class="topnav-in">
+    <button class="active" data-view="overview" data-i18n="navOverview">总览</button>
+    <button data-view="bundles" data-i18n="navBundles">协同组合</button>
+    <button data-view="catalog" data-i18n="navCatalog">技能库</button>
+    <button data-view="compare" data-i18n="navCompare">分类对比</button>
+    <button data-view="recipes" data-i18n="navRecipes">场景配方</button>
+    <button data-view="sources" data-i18n="navSources">来源与说明</button>
+    <span class="nav-note" id="navNote"></span>
+  </div>
+</nav>
+
+<div class="wrap">
+<section id="view-overview" class="active">
+  <h2 data-i18n="ovTitle">盘点与分布</h2>
+  <p class="lead" data-i18n="ovLead">下列数量为可核验事实，采集方法见页尾「来源与说明」；配色、分类与对比结论为本站整理。</p>
+  <div class="callout reveal" style="--i:0">
+    <div class="k" data-i18n="calloutK">已加载 · @skill:setup-matt-pocock-skills</div>
+    <p data-i18n-html="calloutP">该技能是 <span class="mono">mattpocock/skills</span> 工程技能族的仓库初始化入口，负责绑定 issue tracker、triage 标签与 <span class="mono">GLOSSARY.md</span> / ADR 布局，为 <span class="mono">to-spec</span>、<span class="mono">to-tickets</span>、<span class="mono">triage</span> 提供前置配置。本页仅纳入并解释该技能；当前工作区无 git 仓库或 <span class="mono">CLAUDE.md / AGENTS.md</span>，未对任何代码仓库执行 setup 写入。</p>
+  </div>
+  <h3 data-i18n="catDist">分类分布</h3>
+  <table class="three"><colgroup><col class="col-24"><col class="col-13"><col class="col-13"><col class="col-13"><col class="col-auto"></colgroup>
+   <thead><tr><th data-i18n="thCategory">类别</th><th data-i18n="thInstalled">已安装</th><th data-i18n="thBuiltin">内置/插件</th><th data-i18n="thGithub">GitHub 未安装</th><th data-i18n="thNotes">说明</th></tr></thead><tbody id="catSummary"></tbody></table>
+  <h3 data-i18n="ghRepos">GitHub 技能仓库</h3>
+  <p class="lead" data-i18n="ghLead">「本页列出」指已核验官方描述的条目；大合集仓库仅精选部分。星标与推送日期来自 GitHub API（2026-12-27）。</p>
+  <table class="three"><colgroup><col class="col-24"><col class="col-11"><col class="col-15"><col class="col-13"><col class="col-auto"></colgroup>
+   <thead><tr><th data-i18n="thRepo">仓库</th><th data-i18n="thStars">Star</th><th data-i18n="thTotal">SKILL.md 总数 / 本页列出</th><th data-i18n="thEquiv">同名或同类已有</th><th data-i18n="thPush">最近推送 / 简介</th></tr></thead><tbody id="repoSummary"></tbody></table>
+  <div class="note" data-i18n-html="boundaryNote"><strong>事实与整理边界：</strong>技能名称、原始描述、仓库星标与文件路径为可核验事实；中文分类、对比结论与场景组合属于整理与建议。「GitHub 未安装」仅表示本机目录无同名技能，未对其本机运行效果做实测。</div>
+</section>
+
+<section id="view-bundles">
+  <h2 data-i18n="bundlesTitle">协同组合 · 一键装配</h2>
+  <p class="lead" data-i18n="bundlesLead">单技能解决单点，组合才形成流水线。下列链路按「前一步的产出是后一步的输入」编排；点击任一技能节点查看详情，点击「一键安装缺失」可真实写入本机技能目录。</p>
+  <div class="bundles" id="bundlesList"></div>
+  <div class="note" data-i18n-html="installNote"><strong>安装机制（事实）：</strong>「一键安装」通过本地服务从对应 GitHub 仓库的 <code>SKILL.md</code> 所在目录提取文件并写入 <code>C:\Users\cingo\.workbuddy\skills\&lt;name&gt;\</code>，仅允许清单内已核验条目，安装后自动刷新本页。静态预览无写入能力，会显示对应命令供复制。</div>
+</section>
+
+<section id="view-catalog">
+  <h2 data-i18n="catalogTitle">技能库</h2>
+  <p class="lead" data-i18n="catalogLead">点击行查看详情；GitHub 未安装条目右侧「安装」按钮直接执行一键安装。</p>
+  <div class="toolbar">
+    <input type="text" id="q" data-i18n-ph="qPh" placeholder="搜索名称、功能描述、场景…">
+    <select id="fStatus"><option value="" data-i18n="fStatusAll">全部状态</option><option value="installed" data-i18n="statusInstalled">已安装</option><option value="builtin" data-i18n="statusBuiltin">内置/插件</option><option value="github" data-i18n="statusGithub">GitHub 未安装</option></select>
+    <select id="fCat"><option value="" data-i18n="fCatAll">全部类别</option></select>
+    <select id="fScene"><option value="" data-i18n="fSceneAll">全部场景</option><option value="文案">文案</option><option value="视频">视频</option><option value="PPT">PPT</option><option value="网页">网页</option><option value="复刻工具">复刻工具</option></select>
+    <div class="chips" id="quickScenes"></div>
+  </div>
+  <p class="count" id="resultCount"></p>
+  <table class="three" id="catalogTable"><colgroup><col class="col-18"><col class="col-13"><col class="col-13"><col class="col-35"><col class="col-auto"></colgroup>
+   <thead><tr><th data-i18n="thSkill">技能</th><th data-i18n="thStatus">状态</th><th data-i18n="thCategory">类别</th><th data-i18n="thFunction">功能说明（原始描述 / 整理摘要）</th><th data-i18n="thScenes">场景 / 操作</th></tr></thead><tbody id="catalogBody"></tbody></table>
+  <button class="more-btn" id="loadMore" data-i18n="loadMore">显示更多</button>
+</section>
+
+<section id="view-compare">
+  <h2 data-i18n="compareTitle">分类对比</h2>
+  <p class="lead" data-i18n="compareLead">同类技能横向比较；表后「选型判断」标注为整理与推测性建议。</p>
+  <div class="subnav" id="cmpNav"></div>
+  <div id="cmpContent"></div>
+</section>
+
+<section id="view-recipes">
+  <h2 data-i18n="recipesTitle">场景配方</h2>
+  <p class="lead" data-i18n="recipesLead">面向文案、视频、PPT、网页与复刻工具的技能组合路径；组合方式属于使用建议。</p>
+  <div class="subnav" id="recipeNav"></div>
+  <div id="recipeContent"></div>
+</section>
+
+<section id="view-sources">
+  <h2 data-i18n="sourcesTitle">来源、采集方法与引用</h2>
+  <h3 data-i18n="methodTitle">数据采集方法（事实）</h3>
+  <p class="lead" data-i18n-html="methodLead">本机数据于 2026-12-27 从 <span class="mono">C:\Users\cingo\.workbuddy\skills\*\SKILL.md</span> 的 YAML frontmatter 逐项解析；内置/插件技能取自当前 WorkBuddy 会话公开技能目录；GitHub 数据通过 GitHub REST API 与 codeload 源码包解析 <code>SKILL.md</code> frontmatter 获得。仅收录已核验官方描述的条目；未对未安装技能做本机运行验证。</p>
+  <h3 data-i18n="citesTitle">引用（MLA）</h3>
+  <ol class="cites" id="cites"></ol>
+  <div class="note" data-i18n-html="safetyNote"><strong>安全提示（整理）：</strong>社区技能可能包含提示注入或附带脚本。一键安装仅从本页白名单仓库的对应技能目录提取文件；安装第三方技能前仍建议阅读其 <code>SKILL.md</code> 与脚本。</div>
+</section>
+</div>
+
+<div class="dock-wrap">
+  <nav class="dock" id="dock" data-i18n-aria="dockLabel" aria-label="快捷动作停靠栏">
+    <button class="dock-item active" data-view="overview" data-i18n="dockOverview">总览</button>
+    <button class="dock-item" data-view="bundles" data-i18n="dockBundles">协同</button>
+    <button class="dock-item" data-view="catalog" data-i18n="dockCatalog">技能库</button>
+    <button class="dock-item" data-view="compare" data-i18n="dockCompare">对比</button>
+    <button class="dock-item" data-view="recipes" data-i18n="dockRecipes">配方</button>
+    <button class="dock-item dock-hide" data-view="sources" data-i18n="dockSources">来源</button>
+    <span class="dock-sep"></span>
+    <button class="dock-item dock-lang" id="dockLang" title="Switch language / 切换语言">EN</button>
+    <button class="dock-item dock-update" id="dockUpdate" data-i18n="dockUpdate">更新内容</button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button class="close" id="closeDrawer" data-i18n-aria="closeDrawer" aria-label="关闭">×</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<script id="board-data" type="application/json">__BOARD_DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('board-data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n == null ? '—' : Number(n).toLocaleString('en-US');
+const byName = Object.fromEntries(D.skills.map(s => [s.name.toLowerCase(), s]));
+const I = D.i18n || {};
+
+// ---- i18n state ----
+const ZH_DOM = {};
+document.querySelectorAll('[data-i18n]').forEach(el=>ZH_DOM[el.dataset.i18n]=el.textContent);
+document.querySelectorAll('[data-i18n-html]').forEach(el=>ZH_DOM[el.dataset.i18nHtml]=el.innerHTML);
+document.querySelectorAll('[data-i18n-ph]').forEach(el=>ZH_DOM[el.dataset.i18nPh]=el.getAttribute('placeholder'));
+document.querySelectorAll('[data-i18n-aria]').forEach(el=>ZH_DOM[el.dataset.i18nAria]=el.getAttribute('aria-label'));
+const ZH_UI = {
+ 'installedBadge':'已安装','builtinBadge':'内置/插件','githubBadge':'GitHub 未安装',
+ 'sameCategory':'已有同类','allReady':'全部已具备','installMissing':'一键安装缺失（{n}）',
+ 'installing':'安装中…','install':'安装','nodeTitle':'点击查看技能详情',
+ 'nodeMissing':'该节点未收录于当前技能库',
+ 'summaryLine':'整理摘要 · 原始描述见详情',
+ 'resultCount':'共 {a} 条；显示 {b} 条。','loadMore':'显示更多',
+ 'drawerClose':'关闭','drawerGhFile':'GitHub 文件：','drawerCat':'类别：','drawerGroup':'对比组：',
+ 'drawerScenes':'场景标签：','drawerSource':'来源：','drawerSummary':'功能整理（基于原始描述）',
+ 'drawerInstall':'一键安装到本机技能目录','drawerCmd':'等效命令行（skills CLI）',
+ 'copy':'复制','copied':'已复制','drawerRaw':'原始描述（verbatim）',
+ 'drawerBoundary':'<strong>事实边界：</strong>原始描述直接取自对应 <code>SKILL.md</code> 的 frontmatter；功能整理与分类属于本站归纳。',
+ 'cmpNoteLabel':'选型判断（整理 / 推测性建议）：','cmpPrefixZh':'选型判断（整理）：',
+ 'recipeGoal':'目标：','recipeStep':'步骤','recipeSkill':'调用技能','recipeAction':'动作','recipePrompt':'示例提问 / 指令',
+ 'recipeGithub':'可选 GitHub 技能：','recipeNote':'边界与说明：',
+ 'lastUpdate':'最近更新：','modeQuick':'仅本机','modeFull':'完整',
+ 'updating':'正在刷新本机技能与 GitHub 清单…','updateFailed':'更新失败：',
+ 'updateDone':'内容已更新，正在重新载入…','updatePending':'更新仍在进行，请稍后刷新页面',
+ 'staticPreview':'当前为静态预览，无法触发更新',
+ 'staticHint':'静态预览无法直接写文件。请双击运行 <code>update_board.bat</code>，或运行 <code>python server.py</code> 后打开 <code>http://127.0.0.1:8765/</code>。',
+ 'installToast':'已安装 {n} 项技能，正在刷新页面…',
+ 'installPartial':'安装结果：成功 {a}/{b}；{err}',
+ 'installStatic':'静态预览无法写入本机。请运行 <code>python server.py</code> 后打开 http://127.0.0.1:8765/ 再安装，或复制命令：{cmd}',
+ 'navNote':'TOTAL {n} ENTRIES',
+};
+let LANG='zh-CN';
+try{const saved=localStorage.getItem('skillStationLang'); if(saved==='en'||saved==='zh-CN') LANG=saved;}catch(e){}
+const t = k => (LANG==='en' && I.ui && I.ui[k]) || ZH_UI[k] || ZH_DOM[k] || k;
+const f = (s, vars) => String(s).replace(/\{(\w+)\}/g,(_,k)=>vars[k] ?? '');
+const tr = (map, v) => (LANG==='en' && map && map[v]) || v;
+const trCat = c => tr(I.categories, c);
+const trCol = c => tr(I.columns, c);
+const trScene = s => tr(I.scenes, s);
+const trGroup = g => (LANG==='en' && I.groups && I.groups[g]) || tr(I.comparison_titles, g) || g;
+const trPhrase = s => tr(I.phrases, s);
+const trStatusLabel = v => {
+  if(LANG!=='en' || !v) return v;
+  if(v.startsWith('GitHub · ')) return 'GitHub · ' + trPhrase(v.slice(9));
+  return trPhrase(v) || v;
+};
+
+let toastTimer;
+function toast(msg, err=false){
+  const tEl=$('toast'); tEl.innerHTML=msg; tEl.className='toast on'+(err?' err':'');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>tEl.classList.remove('on'),5200);
+}
+function switchView(v){
+  [...$('mainNav').querySelectorAll('button')].forEach(x=>x.classList.toggle('active',x.dataset.view===v));
+  [...$('dock').querySelectorAll('.dock-item[data-view]')].forEach(x=>x.classList.toggle('active',x.dataset.view===v));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('mainNav').addEventListener('click', e=>{const b=e.target.closest('button'); if(b) switchView(b.dataset.view);});
+$('dock').addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.id==='dockUpdate') triggerUpdate();
+  else if(b.id==='dockLang') setLang(LANG==='en'?'zh-CN':'en');
+  else if(b.dataset.view) switchView(b.dataset.view);
+});
+$('langSwitch').addEventListener('click', e=>{
+  const b=e.target.closest('button[data-lang]'); if(b) setLang(b.dataset.lang);
+});
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.goto)));
+
+// Glass Dock proximity magnification (#08)
+const dockItems=[...$('dock').querySelectorAll('.dock-item')];
+$('dock').addEventListener('mousemove', e=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(max-width:900px)').matches) return;
+  dockItems.forEach(it=>{
+    const r=it.getBoundingClientRect(), cx=r.left+r.width/2, d=Math.abs(e.clientX-cx);
+    const s=d<64 ? 1 + 0.20*(1-d/64) : (d<125 ? 1 + 0.07*(1-(d-64)/61) : 1);
+    it.style.transform='scale('+s.toFixed(3)+')';
+  });
+});
+$('dock').addEventListener('mouseleave', ()=>dockItems.forEach(it=>it.style.transform=''));
+
+// Magnetic Button (#05) — hero CTA only
+const mag=$('updateBtn');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(max-width:900px)').matches){
+  mag.addEventListener('mousemove', e=>{
+    const r=mag.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+    const dx=e.clientX-cx, dy=e.clientY-cy, dist=Math.hypot(dx,dy);
+    mag.style.transform = dist<100 ? 'translate('+(dx*0.32).toFixed(1)+'px,'+(dy*0.32).toFixed(1)+'px)' : '';
+  });
+  mag.addEventListener('mouseleave', ()=>mag.style.transform='');
+}
+
+// Card Spotlight (#02) on bundles
+document.addEventListener('mousemove', e=>{
+  const b=e.target.closest('.bundle'); if(!b || matchMedia('(max-width:900px)').matches) return;
+  const r=b.getBoundingClientRect();
+  b.style.setProperty('--mx',(e.clientX-r.left)+'px');
+  b.style.setProperty('--my',(e.clientY-r.top)+'px');
+});
+
+// Overview
+const m=D.meta;
+$('heroInstalled').textContent=m.local_count;
+$('heroMissing').textContent=m.github_uninstalled;
+$('heroBundles').textContent=D.bundles.length;
+const catNotes={
+ '文案与表达':'提示词优化、去 AI 味、多语种润色与面向 Agent 的写作规范',
+ '视频与音频':'模型生成、确定性渲染、配音口型、剪辑封装与视频下载',
+ 'PPT 与文档':'PPT/Word/PDF 生成解析、图片转可编辑 PPT、本地与云端 OCR',
+ '网页与设计':'品牌 DESIGN.md、动效提示词、设计系统、数据看板与发布',
+ '复刻与逆向':'参考视频拆解、同款复刻、社媒二创与已发布软件逆向',
+ '工程研发':'需求对齐、规格与工单、TDD、诊断、架构、评审与护栏',
+ '知识与阅读':'微信读书、IMA、知识分类、词库维护与实时检索',
+ '本地模型与自动化':'本机模型部署、零积分生图、每日积分与用量分析',
+ '游戏与 3D':'浏览器游戏、3D 微缩场景与立体绘本'
+};
+function renderOverview(){
+  $('navNote').textContent=f(t('navNote'),{n:m.total});
+  $('catSummary').innerHTML = D.categories.map(c=>{
+    const fn=arr=>arr.filter(x=>x.category===c).length;
+    const note=(LANG==='en' && I.cat_notes && I.cat_notes[c]) || catNotes[c] || '';
+    return `<tr><td><strong>${esc(trCat(c))}</strong></td><td>${fn(D.skills.filter(x=>x.status==='installed'))}</td><td>${fn(D.skills.filter(x=>x.status==='builtin'))}</td><td>${fn(D.skills.filter(x=>x.status==='github'&&!x.note))}</td><td class="small">${esc(note)}</td></tr>`;
+  }).join('');
+  $('repoSummary').innerHTML=m.repo_stats.map(r=>
+   `<tr><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.repo)}</a></td><td>${fmt(r.stars)}</td><td>${r.total_skills} / ${r.listed_skills}</td><td>${r.installed_or_equiv}</td><td class="small">${esc(r.pushed_at)} · ${esc((r.description||'').slice(0,100))}</td></tr>`
+  ).join('');
+}
+
+// Bundles + install
+function statusOf(name){ const s=byName[name.toLowerCase()]; return s ? s.status : 'missing'; }
+function renderBundles(){
+  $('bundlesList').innerHTML=D.bundles.map((b,i)=>{
+    const bb=(LANG==='en' && I.bundles && I.bundles[b.id]) ? {...b,...I.bundles[b.id]} : b;
+    const chain=bb.chain.map((n,idx)=>{
+      const st=statusOf(n), cls=st==='github'?' gh':'';
+      const label=(st==='installed'?'● ':st==='builtin'?'◆ ':st==='github'?'○ ':'')+n;
+      return (idx?'<span class="chain-arrow">→</span>':'')+`<button class="chain-item${cls}" data-name="${esc(n)}" title="${esc(t('nodeTitle'))}">${esc(label)}</button>`;
+    }).join('');
+    const btn=bb.install.length
+      ? `<button class="btn-install" data-bundle="${esc(bb.id)}">${esc(f(t('installMissing'),{n:bb.install.length}))}</button>`
+      : '<span class="badge installed">'+esc(t('allReady'))+'</span>';
+    return `<article class="bundle reveal" style="--i:${i}">
+      <div class="bundle-head">
+        <div style="display:flex;gap:18px;align-items:flex-start">
+          <div class="bundle-num">${String(i+1).padStart(2,'0')}</div>
+          <div><div class="bundle-tag">${esc(bb.tag)}</div><h3 class="bundle-title" style="margin-top:4px">${esc(bb.title)}</h3></div>
+        </div>
+        ${btn}
+      </div>
+      <p class="bundle-synergy">${esc(bb.synergy)}</p>
+      <div class="chain">${chain}</div>
+    </article>`;
+  }).join('');
+}
+$('bundlesList').addEventListener('click', e=>{
+  const inst=e.target.closest('[data-bundle]');
+  if(inst){ installList(D.bundles.find(b=>b.id===inst.dataset.bundle).install, inst); return; }
+  const node=e.target.closest('[data-name]');
+  if(node){ const s=byName[node.dataset.name.toLowerCase()]; if(s) openDrawer(s); else toast(t('nodeMissing'),true); }
+});
+
+async function installList(items, btn){
+  if(!items || !items.length) return;
+  try{
+    btn.disabled=true; const old=btn.textContent; btn.textContent=t('installing');
+    const r=await fetch('/api/install',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({skills:items})});
+    if(!r.ok) throw new Error('endpoint');
+    const j=await r.json();
+    const ok=j.results.filter(x=>x.ok).length;
+    if(ok===items.length){ toast(f(t('installToast'),{n:ok})); setTimeout(()=>location.reload(),700); }
+    else{
+      btn.disabled=false; btn.textContent=old;
+      const bad=j.results.find(x=>!x.ok)||{};
+      toast(f(t('installPartial'),{a:ok,b:items.length,err:esc(bad.error||bad.reason||'—')}),true);
+    }
+  }catch(e){
+    btn.disabled=false;
+    toast(f(t('installStatic'),{cmd:items.map(x=>'npx skills add '+x.repo+' --skill '+x.name+' -g -y').join(' ; ')}),true);
+  }
+}
+function installOne(s, btn){
+  if(!s || s.status!=='github' || !s.install) return;
+  const repo=s.source.match(/GitHub:\s*([^\s·]+)/);
+  const repoName=repo?repo[1]:'';
+  installList([{repo:repoName,path:s.id.replace('gh/'+repoName+'/',''),name:s.name}],btn);
+}
+
+// Catalog
+const SCENES=['文案','视频','PPT','网页','复刻工具'];
+const catSel=$('fCat');
+function fillSelects(){
+  const curCat=catSel.value, curScene=$('fScene').value;
+  catSel.innerHTML='<option value="">'+esc(t('fCatAll'))+'</option>'+D.categories.map(c=>`<option value="${esc(c)}">${esc(trCat(c))}</option>`).join('');
+  catSel.value=curCat;
+  $('fScene').innerHTML='<option value="">'+esc(t('fSceneAll'))+'</option>'+SCENES.map(s=>`<option value="${esc(s)}">${esc(trScene(s))}</option>`).join('');
+  $('fScene').value=curScene;
+  $('quickScenes').innerHTML=SCENES.map(s=>`<button class="chip${quickScene===s?' on':''}" data-s="${s}">${esc(trScene(s))}</button>`).join('');
+}
+let quickScene='', shown=60, filtered=[];
+function badge(s){
+  if(s.status==='installed') return '<span class="badge installed">'+esc(t('installedBadge'))+'</span>';
+  if(s.status==='builtin') return '<span class="badge builtin">'+esc(t('builtinBadge'))+'</span>';
+  return '<span class="badge github">'+(s.note?esc(trPhrase(s.note)):esc(t('githubBadge')))+'</span>';
+}
+function shortText(s){const txt=s.summary||s.desc||'';return txt.length>185?txt.slice(0,185)+'…':txt;}
+function applyFilter(){
+  const q=$('q').value.trim().toLowerCase(), st=$('fStatus').value, cat=$('fCat').value, sc=$('fScene').value||quickScene;
+  filtered=D.skills.filter(s=>{
+    if(st&&s.status!==st) return false;
+    if(cat&&s.category!==cat) return false;
+    if(sc&&!s.scenes.includes(sc)) return false;
+    if(q&&!((s.name+' '+s.desc+' '+s.summary+' '+s.source+' '+s.category).toLowerCase().includes(q))) return false;
+    return true;
+  });
+  shown=60; renderCatalog();
+}
+function renderCatalog(){
+  $('resultCount').textContent=f(t('resultCount'),{a:filtered.length,b:Math.min(shown,filtered.length)});
+  $('catalogBody').innerHTML=filtered.slice(0,shown).map((s,i)=>{
+    const act=(s.status==='github'&&!s.note&&s.install)
+      ? `<button class="btn-mini" data-install="${i}">${esc(t('install'))}</button>`
+      : (s.status==='github'?'<span class="badge">'+esc(t('sameCategory'))+'</span>':'');
+    return `<tr data-i="${i}"><td><span class="mono"><strong>${esc(s.name)}</strong></span></td><td>${badge(s)}</td><td class="small">${esc(trCat(s.category))}</td>
+      <td>${esc(shortText(s))}${s.summary?'<span class="summary-line">'+esc(t('summaryLine'))+'</span>':''}</td>
+      <td><div class="tagrow">${s.scenes.map(x=>`<span class="badge">${esc(trScene(x))}</span>`).join('')}${act}</div></td></tr>`;
+  }).join('');
+  $('loadMore').style.display=shown<filtered.length?'':'none';
+}
+$('catalogBody').addEventListener('click', e=>{
+  const ib=e.target.closest('[data-install]');
+  if(ib){ e.stopPropagation(); installOne(filtered[Number(ib.dataset.install)],ib); return; }
+  const trEl=e.target.closest('tr'); if(trEl) openDrawer(filtered[Number(trEl.dataset.i)]);
+});
+$('loadMore').addEventListener('click',()=>{shown+=60;renderCatalog();});
+['q','fStatus','fCat','fScene'].forEach(id=>$(id).addEventListener('input',applyFilter));
+$('quickScenes').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  quickScene=quickScene===b.dataset.s?'':b.dataset.s;
+  [...$('quickScenes').children].forEach(x=>x.classList.toggle('on',x.dataset.s===quickScene));
+  $('fScene').value=quickScene; applyFilter();
+});
+
+// Drawer
+function openDrawer(s){
+  if(!s) return;
+  const ghLink=s.url?`<div class="kv"><b>${esc(t('drawerGhFile'))}</b><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></div>`:'';
+  const canInstall=s.status==='github'&&!s.note&&s.install;
+  const instBtn=canInstall?'<button class="btn-install" id="drawerInstall">'+esc(t('drawerInstall'))+'</button>':'';
+  const cmd=s.install?`<h3>${esc(t('drawerCmd'))}</h3><div class="cmd"><code>${esc(s.install)}</code><button id="copyCmd">${esc(t('copy'))}</button></div>`:'';
+  $('drawerBody').innerHTML=`
+    <div class="kicker">${esc(trStatusLabel(s.statusLabel))}</div>
+    <h2 style="margin:4px 0 10px"><span class="mono">${esc(s.name)}</span></h2>
+    <div class="kv"><b>${esc(t('drawerCat'))}</b>${esc(trCat(s.category))}　<b>${esc(t('drawerGroup'))}</b>${esc(trGroup(s.group) || tr(I.comparison_titles, D.group_names[s.group]||s.group))}</div>
+    <div class="kv"><b>${esc(t('drawerScenes'))}</b>${s.scenes.length?s.scenes.map(x=>esc(trScene(x))).join(LANG==='en'?', ':'、'):'—'}</div>
+    <div class="kv"><b>${esc(t('drawerSource'))}</b><span class="mono">${esc(s.source)}</span></div>
+    ${ghLink}
+    ${s.summary?`<h3>${esc(t('drawerSummary'))}</h3><p>${esc(s.summary)}</p>`:''}
+    ${instBtn}
+    <h3>${esc(t('drawerRaw'))}</h3><div class="raw">${esc(s.desc)}</div>
+    ${cmd}
+    <div class="note">${t('drawerBoundary')}</div>`;
+  const cp=$('copyCmd'); if(cp) cp.addEventListener('click',()=>{navigator.clipboard?.writeText(s.install);cp.textContent=t('copied');});
+  const ib=$('drawerInstall'); if(ib) ib.addEventListener('click',()=>installOne(s,ib));
+  $('drawer').classList.add('open');$('backdrop').classList.add('on');$('drawer').setAttribute('aria-hidden','false');
+}
+function closeDrawer(){$('drawer').classList.remove('open');$('backdrop').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');}
+$('closeDrawer').addEventListener('click',closeDrawer);
+$('backdrop').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+
+// Comparisons
+let cmp=D.comparisons[0].id;
+function renderCmpNav(){
+  $('cmpNav').innerHTML=D.comparisons.map(c=>`<button data-id="${c.id}" class="${c.id===cmp?'on':''}">${esc(tr(I.comparison_titles,c.title))}</button>`).join('');
+}
+function renderCmp(){
+  const c=D.comparisons.find(x=>x.id===cmp);
+  const ce=(LANG==='en' && I.comparison_text && I.comparison_text[c.id]) || {};
+  [...$('cmpNav').children].forEach(b=>b.classList.toggle('on',b.dataset.id===cmp));
+  const takeaway=(ce.takeaway||c.takeaway).replace(/^选型判断（整理）：/,'').replace(/^Selection judgment \(editorial\):\s*/,'');
+  $('cmpContent').innerHTML=`<h2 style="font-size:24px">${esc(tr(I.comparison_titles,c.title))}</h2><p class="lead">${esc(ce.lead||c.lead)}</p>
+    <table class="three"><thead><tr>${c.columns.map(x=>`<th>${esc(trCol(x))}</th>`).join('')}</tr></thead>
+    <tbody>${c.rows.map(r=>'<tr>'+r.map((cell,i)=>`<td class="${i===0?'':'small'}">${i===0?'<span class="mono"><strong>'+esc(cell)+'</strong></span>':esc(cell)}</td>`).join('')+'</tr>').join('')}</tbody></table>
+    <div class="note"><strong>${esc(t('cmpNoteLabel'))}</strong>${esc(takeaway)}</div>`;
+}
+$('cmpNav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cmp=b.dataset.id;renderCmp();}});
+
+// Recipes
+let rec=D.recipes[0].id;
+function renderRecNav(){
+  $('recipeNav').innerHTML=D.recipes.map(r=>`<button data-id="${r.id}" class="${r.id===rec?'on':''}">${esc(trScene(r.scene))} · ${esc(tr(I.recipe_titles,r.title))}</button>`).join('');
+}
+function renderRec(){
+  const r=D.recipes.find(x=>x.id===rec);
+  const re=(LANG==='en' && I.recipe_text && I.recipe_text[r.id]) || {};
+  [...$('recipeNav').children].forEach(b=>b.classList.toggle('on',b.dataset.id===rec));
+  $('recipeContent').innerHTML=`<h2 style="font-size:24px">${esc(tr(I.recipe_titles,r.title))}</h2><p class="lead">${esc(t('recipeGoal'))}${esc(re.goal||r.goal)}</p>
+    <table class="three"><colgroup><col class="col-11"><col class="col-24"><col class="col-30"><col class="col-auto"></colgroup>
+    <thead><tr><th>${esc(t('recipeStep'))}</th><th>${esc(t('recipeSkill'))}</th><th>${esc(t('recipeAction'))}</th><th>${esc(t('recipePrompt'))}</th></tr></thead>
+    <tbody>${r.steps.map(([n,skill,action,prompt],idx)=>`<tr><td class="small">${esc(n)}</td><td><span class="mono"><strong>${esc(skill)}</strong></span></td><td>${esc(re.steps?.[idx]?.[0]||action)}</td><td class="small"><code>${esc(re.steps?.[idx]?.[1]||prompt)}</code></td></tr>`).join('')}</tbody></table>
+    <div class="note"><strong>${esc(t('recipeGithub'))}</strong>${esc(re.github||r.github)}</div>
+    <div class="note"><strong>${esc(t('recipeNote'))}</strong>${esc(re.note||r.note)}</div>`;
+}
+$('recipeNav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rec=b.dataset.id;renderRec();}});
+
+// Sources
+$('cites').innerHTML=D.citations.map(c=>`<li>${esc(c)}</li>`).join('');
+
+// Language switch
+let lastStatus=null;
+function renderUpdateMsg(s){
+  if(!s||!s.finished_at) return;
+  $('updateMsg').textContent=f(t('lastUpdate'),{})+' '+s.finished_at.replace('T',' ').slice(0,16)+'（'+t(s.mode==='quick'?'modeQuick':'modeFull')+'）';
+}
+function setLang(l){
+  LANG=(l==='en')?'en':'zh-CN';
+  try{localStorage.setItem('skillStationLang',LANG);}catch(e){}
+  document.documentElement.lang=LANG;
+  document.title=(LANG==='en')?'Skill Station · Skills & Synergy Board':'Skill Station · 技能展示与协同装配板';
+  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.setAttribute('placeholder',t(el.dataset.i18nPh)));
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
+  document.querySelectorAll('#langSwitch button').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+  $('dockLang').textContent=(LANG==='en')?'中文':'EN';
+  fillSelects(); renderOverview(); renderBundles(); applyFilter(); renderCmpNav(); renderCmp(); renderRecNav(); renderRec();
+  closeDrawer(); renderUpdateMsg(lastStatus);
+}
+
+// One-click update
+(async function showLastUpdate(){
+  try{const s=await (await fetch('/api/status',{cache:'no-store'})).json(); lastStatus=s; renderUpdateMsg(s);}catch(e){}
+})();
+async function triggerUpdate(){
+  const btn=$('updateBtn'); if(btn.disabled) return;
+  const t0=Date.now(); btn.disabled=true; $('updateMsg').textContent=t('updating');
+  try{
+    const r=await fetch('/api/update',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"mode":"full"}'});
+    if(!r.ok) throw new Error('no-endpoint');
+    for(let i=0;i<120;i++){
+      await new Promise(res=>setTimeout(res,2000));
+      const s=await (await fetch('/api/status',{cache:'no-store'})).json();
+      if(s.finished_at&&s.started_at&&Date.parse(s.started_at)>=t0-3000){
+        if(s.ok){toast(t('updateDone'));setTimeout(()=>location.reload(),500);return;}
+        $('updateMsg').textContent=t('updateFailed')+(s.errors||[]).join('；'); return;
+      }
+    }
+    toast(t('updatePending'),true);
+  }catch(e){$('updateMsg').innerHTML=t('staticHint');toast(t('staticPreview'),true);}
+  finally{btn.disabled=false;}
+}
+$('updateBtn').addEventListener('click',triggerUpdate);
+setLang(LANG);
+</script>
+</body>
+</html>

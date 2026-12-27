@@ -1,0 +1,41 @@
+{
+ "history": [
+  {
+   "at": "2026-12-27T16:19:52+08:00",
+   "repo": "Vincentwei1021/video-shotcraft",
+   "path": "SKILL.md",
+   "name": "video-shotcraft",
+   "ok": true,
+   "source": "local_cache",
+   "target": "C:/Users/cingo/.workbuddy/skills\\video-shotcraft",
+   "files": 19
+  },
+  {
+   "at": "2026-12-27T15:02:31+08:00",
+   "repo": "anthropics/skills",
+   "path": "skills/canvas-design/SKILL.md",
+   "name": "canvas-design",
+   "ok": true,
+   "source": "local_cache",
+   "target": "C:/Users/cingo/.workbuddy/skills\\canvas-design",
+   "files": 83
+  },
+  {
+   "at": "2026-12-27T15:02:13+08:00",
+   "repo": "anthropics/skills",
+   "path": "skills/frontend-design/SKILL.md",
+   "name": "frontend-design",
+   "ok": false,
+   "source": "local_cache",
+   "error": "Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "at": "2026-12-27T15:01:09+08:00",
+   "repo": "anthropics/skills",
+   "path": "skills/frontend-design/SKILL.md",
+   "name": "frontend-design",
+   "ok": false,
+   "error": "download failed (curl rc=28)"
+  }
+ ]
+}

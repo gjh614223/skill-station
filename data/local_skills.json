@@ -1,0 +1,709 @@
+[
+ {
+  "folder": "agnes-video-flash",
+  "name": "agnes-video-flash",
+  "description": "Generate and download videos with the Agnes Video 2.5 Flash model through the Agnes AI API. Use when a user asks to create a text-to-video, first/last-frame keyframe video, or image/audio-reference video with agnes-video-2.5-flash, or asks to package or use an Agnes video generation skill.",
+  "lines": 100,
+  "bytes": 5961
+ },
+ {
+  "folder": "ai-credit-daily",
+  "name": "ai-credit-daily",
+  "description": "管理 AI 平台每日免费额度与积分的领取节奏。当用户想每天签到领额度、盘点手上各 AI 平台还有多少积分、担心积分过期清零、查看连续签到进度，或问\"今天该领哪个平台\"\"这个月省了多少\"\"哪个平台额度快过期了\"时使用。内置豆包、即梦、WorkBuddy、腾讯元宝、千问办公、讯飞 Loomy、海螺 AI、可灵、TRAE、Kimi、DeepSeek、智谱等 19 个平台的领取入口与过期规则。提供今日待领清单、按清零紧急度排序的批量打开页面、签到面板、打卡记录与月度报告。不索取、不存储任何账号密码或凭证，不代替用户登录，不做任何模拟点击类的自动化操作。",
+  "lines": 212,
+  "bytes": 10728
+ },
+ {
+  "folder": "ai-video-drama-workbench",
+  "name": "ai-video-drama-workbench",
+  "description": "爆款短剧工厂——中文剧本创作与 AI 视频生产工作台。当用户需要创作 AI 短剧或带货剧情短视频的中文剧本、开发影视短视频项目、诊断与精修剧本台词、构建角色与资产库、生成 AI 分镜、编写 Seedance 视频生成提示词、设计后期音乐与声音，或运行从「选剧情类型 → 写剧本 → 角色参考图 → 分镜 → 音画同步视频 → 叠加产品图 → 合成带字幕/无字幕双版本成片」的端到端 AI 短剧带货视频生成流程时使用。",
+  "lines": 69,
+  "bytes": 7174
+ },
+ {
+  "folder": "ask-matt",
+  "name": "ask-matt",
+  "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+  "lines": 97,
+  "bytes": 12623
+ },
+ {
+  "folder": "awesome-design-md",
+  "name": "awesome-design-md",
+  "description": "Curated collection of 54 DESIGN.md files extracted from real developer-focused websites (Vercel, Stripe, Linear, Notion, Figma, etc.). Use when a user wants to build UI that matches a specific brand's design system, needs a DESIGN.md template, asks for design tokens/color palettes/typography of known products, or says 'make it look like [brand]'. Load the matching reference file and use it as the design spec.",
+  "lines": 179,
+  "bytes": 10249
+ },
+ {
+  "folder": "buddy-credits",
+  "name": "buddy-credits",
+  "description": "Buddy 积分助手 —— 自动领取 WorkBuddy「Buddy 加油站」积分。读取本机登录态，直查加油站接口， 完成每日签到、派喵喵旅行（出发/到达/收明信片领积分）、成长计划任务领奖，生成每日积分播报并推送到 飞书/企业微信/钉钉/Telegram/Server酱等 IM 终端。支持幂等重复运行、试运行巡检、无人值守定时任务。 当用户提到「领积分」「签到」「加油站」「派喵喵旅行」「Buddy 旅行」「成长计划」「积分播报」 「每日积分」「自动签到」时使用本技能。",
+  "lines": 186,
+  "bytes": 8859
+ },
+ {
+  "folder": "buddy-daily-routine",
+  "name": "buddy-daily-routine",
+  "description": "自包含实现 WorkBuddy 两项互相独立的每日积分任务并合并成一条命令按顺序执行——Buddy 出行（派喵旅行，先领取已到达的旅行积分奖励、再派出今日新一趟，每自然日限 1 趟且幂等）与 Buddy 加油站签到（今日未签到则自动签到领积分）。技能内置自研 WBIPC 协议客户端，不依赖 workbuddy-buddy-travel、workbuddy-gas-station-checkin 等任何其它技能目录；两项任务各自独立建立会话，任一失败都不影响另一项，按业务字段判定成败并换算北京时间，产出「加油站今日是否已签到/连续天数，旅行是否已完成领取并派出」的一句话汇报。本技能不设定运行时间，由用户自行调用运行，或由用户自行设为定时任务运行。触发词：派喵旅行、派喵、Buddy 出行、旅行积分、每日旅行、加油站、加油站签到、Buddy 加油站、领积分、每日签到、连续签到、Buddy 积分、每日任务、跑一下今天的任务、补做今天的签到、今天的积分领了吗、查一下今天签到和旅行状态。当用户要求「执行每日 Buddy 任务」「跑一下派喵旅行和加油站签到」「补做今天的签到/派喵」「查一下今天签到和旅行状态」，或需要为这两项建立、排查定时任务时应使用本技能。",
+  "lines": 178,
+  "bytes": 11548
+ },
+ {
+  "folder": "buddy-gas-station-checkin",
+  "name": "buddy-gas-station-checkin",
+  "description": "领取 WorkBuddy 每日积分（Buddy加油站 / 今日礼包签到）。当用户说“帮我签到”“领一下今日积分”“今天签到领了吗”“以后每天自动领积分”“设置每天自动签到”，或提到 WorkBuddy 积分不够、断签、连续签到天数时使用。通过本机登录态直接调用官方签到接口，幂等、不碰界面、无需扫码。",
+  "lines": 75,
+  "bytes": 4931
+ },
+ {
+  "folder": "canvas-design",
+  "name": "canvas-design",
+  "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
+  "lines": 130,
+  "bytes": 11939
+ },
+ {
+  "folder": "cinetic",
+  "name": "cinetic",
+  "description": "Direct, animate, score and review films using the Cinetic Remotion kit. Use for existing Cinetic projects, React or Remotion video requests, and explicit requests for the Cinetic 2 motion library, frames.mjs, its scaffolding tools or any of its examples.",
+  "lines": 233,
+  "bytes": 23476
+ },
+ {
+  "folder": "cinetic-studio",
+  "name": "cinetic-studio",
+  "description": "Create, score and deliver original launch ads, product updates, feature films, visual articles, motion graphics, animated UI, kinetic typography and VFX. Start from a short brief with or without video references. Use for pacing, motion design, effect construction, edit review and master verification.",
+  "lines": 78,
+  "bytes": 15238
+ },
+ {
+  "folder": "code-review",
+  "name": "code-review",
+  "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \\\"review since X\\\".",
+  "lines": 89,
+  "bytes": 6672
+ },
+ {
+  "folder": "codebase-design",
+  "name": "codebase-design",
+  "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+  "lines": 114,
+  "bytes": 6446
+ },
+ {
+  "folder": "craft-anything",
+  "name": "craft-anything",
+  "description": "Investigate how shipped software works (programs, apps, packages, firmware, web bundles) with evidence-backed answers through the Craft Anything MCP tools, keeping a durable brief, plan, hypotheses, findings and handoff in the project.",
+  "lines": 108,
+  "bytes": 7013
+ },
+ {
+  "folder": "daily-global-roast-video",
+  "name": "daily-global-roast-video",
+  "description": "每日自动抓取东西方最新热点，生成中英双语、BREAKING 新闻包装风格的善意戏谑/黑色幽默竖屏短视频，并发布到 X、抖音、头条。触发场景：每日热点吐槽视频、东西方新闻幽默短视频、名人/体育/科技热点戏谑、自动更新搞笑新闻视频、一键生成并分发三平台。",
+  "lines": 445,
+  "bytes": 37095
+ },
+ {
+  "folder": "daily-news-flash-video",
+  "name": "daily-news-flash-video",
+  "description": "每日新闻/财经速递短视频生成流水线：WebSearch 抓当日要点 → Remotion 场景渲染 → 微软神经网络语音中文解说（真人声，非电子音）→ 代码合成零版权 BGM → ffmpeg 按配音实测时长分配帧数，产出 60 秒竖屏（或横屏）成片。触发场景：做新闻速递/财经早餐/每日简报/行情播报视频、给视频配高质量中文人声配音、需要可每日复用的视频生成流程。",
+  "lines": 123,
+  "bytes": 8125
+ },
+ {
+  "folder": "design-taste-frontend",
+  "name": "design-taste-frontend",
+  "description": "Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashboards. Use for new frontend work, redesigns or generic AI-looking UI. Includes brief-specific art direction, plain language and a local responsive browser check.",
+  "lines": 60,
+  "bytes": 4826
+ },
+ {
+  "folder": "diagnosing-bugs",
+  "name": "diagnosing-bugs",
+  "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+  "lines": 138,
+  "bytes": 8664
+ },
+ {
+  "folder": "domain-modeling",
+  "name": "domain-modeling",
+  "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+  "lines": 78,
+  "bytes": 3694
+ },
+ {
+  "folder": "fashion-web-design",
+  "name": "fashion-web-design",
+  "description": "时尚网页制作完整引擎。当用户要做网页/落地页/作品集/官网/后台看板/活动页，要求'高级感''时尚感''有动感''玻璃质感''追光''磁吸''错落浮现''路径描字'，需要指定品牌风格（如 Vercel/Stripe/Apple/Notion 风），或要查阅设计灵感站/免费字体/配色/图标资源时使用。整合了 16 项核心动效提示词、四层设计理念、7 大资源站与 54 套品牌级 DESIGN.md 模板。触发词：网页制作、时尚网页、网页设计、设计风格、落地页、作品集、ui-motion、动效提示词、玻璃态、磁吸按钮、配色、设计系统、DESIGN.md、做成 XX 风格。",
+  "lines": 129,
+  "bytes": 8848
+ },
+ {
+  "folder": "frontend-design",
+  "name": "frontend-design",
+  "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+  "lines": 71,
+  "bytes": 9390
+ },
+ {
+  "folder": "game-anything__skillhub",
+  "name": "game-anything",
+  "description": "Guided mode only, after ga start selects Guided. Use when you need to build an original browser game whose outcomes follow the real rules of its domain: plan checkpoints, review playable feedback, check and release the deliverable. Agent training is enabled by default. Not for quizzes, lesson apps or copies of existing games.",
+  "lines": 199,
+  "bytes": 20783
+ },
+ {
+  "folder": "git-guardrails-claude-code",
+  "name": "git-guardrails-claude-code",
+  "description": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.",
+  "lines": 95,
+  "bytes": 2313
+ },
+ {
+  "folder": "grill-me",
+  "name": "grill-me",
+  "description": "A relentless interview to sharpen a plan or design.",
+  "lines": 7,
+  "bytes": 157
+ },
+ {
+  "folder": "grill-with-docs",
+  "name": "grill-with-docs",
+  "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+  "lines": 7,
+  "bytes": 247
+ },
+ {
+  "folder": "grilling",
+  "name": "grilling",
+  "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+  "lines": 30,
+  "bytes": 1921
+ },
+ {
+  "folder": "h3-prompt-writing",
+  "name": "h3-prompt-writing",
+  "description": "Write MiniMax H3 video generation prompts for T2VA, I2VA, FL2VA, L2VA, and Ref2VA. Use when rewriting multimodal requests into H3 prompt structures, composing integrated_multimodal_description, overall_soundscape, and non_diegetic_music, aligning keyframes, or defining reference labels for images, videos, and audio.",
+  "lines": 47,
+  "bytes": 3428
+ },
+ {
+  "folder": "handcraft-3d-studio",
+  "name": "handcraft-3d-studio",
+  "description": "通用 3D 手工微缩视觉创作工坊。以四大视觉工艺风格（水彩卡纸、镂空纸雕、黏土毛毡、低面微缩）为内核，一次建景、全形态复用输出：(A) 交互式 3D 微缩场景/展台/交互体验、(B) 多页 3D 立体有声绘本、(C) 16:9 横屏与 9:16 竖屏电影级宣传片、(D) 高清海报与小红书 3:4 套图。适用于 3D 视觉场景、低面体浮岛、微缩动画、互动小游戏、立体书、雕纸灯箱、黏土微缩、品牌/产品故事展台、科普微缩图解及配套短片与社媒海报。",
+  "lines": 169,
+  "bytes": 21462
+ },
+ {
+  "folder": "handoff",
+  "name": "handoff",
+  "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+  "lines": 18,
+  "bytes": 1136
+ },
+ {
+  "folder": "html-explainer",
+  "name": "html-explainer",
+  "description": "把任意主题做成讲解/科普视频并渲染成 MP4（HTML/CSS/GSAP 画面 + 确定性逐帧渲染 + 配音 + 词级硬字幕）。触发场景：要做科普/讲解/教学/知识/产品类视频、「讲一下 X 做成视频」、要挑某种视觉风格（极简/数据/赛博/电影感/品牌）出片、要出抖音封面/竖版封面/9:16 封面、要用 html-video 那种模板化画面但更稳的音画同步、anything2explainer 换 HTML 渲染，或提到 html-explainer / HTML 讲解视频 / explainer video / MG 视频。内置 23 个模板风格（8 类）与 40+ 动作词汇的动效库，主题驱动模板编排；支持 4K60、快门运动模糊、多进程提速、断点续渲；流程含六个用户确认点（渲染通道是硬闸门）。独立可移植，不依赖 html-video / anything2explainer。",
+  "lines": 647,
+  "bytes": 54355
+ },
+ {
+  "folder": "humanizer-pro-zh",
+  "name": "humanizer-pro-zh",
+  "description": "深度去除大模型生成内容的机械感、模板化与空洞套话。系统级粉碎虚空打靶（不是而是）、过度对仗、生硬排比与虚假数据，重塑自然流畅的人类语言风格与叙述呼吸感。",
+  "lines": 83,
+  "bytes": 4637
+ },
+ {
+  "folder": "humanizer-studio",
+  "name": "humanizer-studio",
+  "description": "去AI味文本人化工作室：把AI生成或模板化的文字改写成自然、像人写的文案与文章，支持简体中文/繁体中文/英文/日文。一键检测AI腔（套路词、机械排比、过度结构化、虚词滥用），给出人化改写与口语化建议，保留原意与信息密度。触发词：去AI味、去机械感、humanizer、AI检测、文本润色、口语化、自然写作、去套路、文章改写、英文润色、日文润色、学术降重、文案人化。",
+  "lines": 44,
+  "bytes": 4059
+ },
+ {
+  "folder": "ima-skill",
+  "name": "ima-skill",
+  "description": "IMA 笔记（Notes）与知识库（Knowledge Base）一体化技能，本包内置两个模块。",
+  "lines": 908,
+  "bytes": 50745
+ },
+ {
+  "folder": "image-ocr",
+  "name": "image-ocr",
+  "description": "图片文字识别（OCR）Skill。当用户需要从图片中提取文字内容时调用 —— 例如用户发来一张截图/照片，要求「识别这张图片里的文字」「提取图片内容」「OCR 识别」「图片转文字」。支持腾讯云 OCR（默认）和阿里云 OCR 双后端，是 DeepSeek 等不原生支持图片识别的模型的关键补充能力。",
+  "lines": 130,
+  "bytes": 4896
+ },
+ {
+  "folder": "image-to-editable-ppt",
+  "name": "image-to-editable-ppt",
+  "description": "Convert slide images or PDF pages into high-fidelity, native editable PowerPoint files with independent objects, controlled visual transformations, overlay calibration, and structural verification.",
+  "lines": 156,
+  "bytes": 14185
+ },
+ {
+  "folder": "impeccable",
+  "name": "impeccable",
+  "description": "Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples include websites, landing pages, dashboards, React components, HTML/CSS layouts, or when styling/beautifying any web UI). Generates creative, polished code and UI design that avoids generic AI aesthetics.",
+  "lines": 187,
+  "bytes": 10641
+ },
+ {
+  "folder": "implement",
+  "name": "implement",
+  "description": "Implement a piece of work based on a spec or set of tickets.",
+  "lines": 17,
+  "bytes": 699
+ },
+ {
+  "folder": "implement-spec",
+  "name": "implement-spec",
+  "description": "Implement the result of /to-spec and /to-tickets in code.",
+  "lines": 42,
+  "bytes": 2985
+ },
+ {
+  "folder": "improve-codebase-architecture",
+  "name": "improve-codebase-architecture",
+  "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+  "lines": 71,
+  "bytes": 5974
+ },
+ {
+  "folder": "infimind-video-generation",
+  "name": "infimind-video-generation",
+  "description": "根据用户提供的文本、图片、视频或音频素材，完成视频生成的预检、单独费用授权、任务创建与状态跟踪，支持文生视频、图生视频、首尾帧、多模态参考和视频编辑。",
+  "lines": 164,
+  "bytes": 10887
+ },
+ {
+  "folder": "jisu-image-video-skill",
+  "name": "jisu-image-video-skill",
+  "description": "使用极速AI根据文字或参考素材生成图片、编辑图片或制作视频。用户要求生图、画图、改图、制作海报、文生视频、图生视频或首尾帧视频时使用；图片支持 Auto 自动路由，视频先查询实时模型能力与价格，确认后生成并下载。",
+  "lines": 53,
+  "bytes": 5073
+ },
+ {
+  "folder": "knowledge-taxonomy-workflow",
+  "name": "knowledge-taxonomy-workflow",
+  "description": "将某一个或几个知识库按年级/学段、程度、难度、知识点做多层次梳理，形成系统工作流，并产出可执行的梳理引擎与页面。适用于学科知识库整理、课程大纲重组、学习路径设计、瓶颈知识点诊断等场景。当用户要求\"知识库梳理/分类/分层/按年级难度整理/形成工作流\"时使用。",
+  "lines": 76,
+  "bytes": 3853
+ },
+ {
+  "folder": "kouzi-buddy-points",
+  "name": "kouzi-buddy-points",
+  "description": "WorkBuddy「Buddy 加油站」每日积分领取助手：定时提醒、打卡追踪、连续签到里程碑与补登卡断签保护。触发词：领积分、签到提醒、积分打卡、buddy积分。合规声明：仅做提醒与追踪，不做模拟点击、不逆向接口、不存储账号凭据。",
+  "lines": 84,
+  "bytes": 5690
+ },
+ {
+  "folder": "live-dialogue-video",
+  "name": "live-dialogue-video",
+  "description": "制作「真人对话场景」竖屏短视频——两位真人角色在同一场景里用英文对谈讲解热点，产出 1080x1920 / 60 秒成片，并可一键发布到 X 与抖音。This skill should be used when the user asks for a 真人对话/双人对话/情景剧/对谈短片、要把热点做成两人对谈、或者需要把 daily-english-reels 的实景版扩展成对话版。",
+  "lines": 138,
+  "bytes": 7157
+ },
+ {
+  "folder": "local-model-check",
+  "name": "local-model-check",
+  "description": "判断一个开源模型能不能在用户自己的电脑上本地跑起来，并在用户点头后帮他把权重和环境全部装好跑通。当用户提到某个刚开源或想本地部署的模型（例如 MiniMax H3 Image、Qwen3、FLUX、DeepSeek 之类），询问自己的电脑能不能跑、需要什么配置、要不要装什么软件，或者看到公众号推荐后心动想在本机试试时，应使用本技能。技能先去魔搭社区查权重是否已经放出、读模型卡、探测本机硬件、顺带找出社区做过的精简版，再用完全大白话给出一句结论、原因、替代方案和能跑的配置；用户不死心索要技术细节时补一份带术语的详细报告；判定能跑或优化后能跑时给下一步的权重下载与环境部署说明，用户说「帮我装」就进入部署执行阶段，直接下权重、装环境、跑到出第一张图。也适用于用户报出显卡型号问能不能跑某个模型的场景。",
+  "lines": 105,
+  "bytes": 13877
+ },
+ {
+  "folder": "local-ocr",
+  "name": "local-ocr",
+  "description": "本地离线 OCR 识别（RapidOCR，中英文）。当用户要求「识别图片/PDF/扫描件里的文字」「提取合同/发票/证件/截图文字」「批量 OCR 一个文件夹」「把扫描 PDF 转成可复制文本」时使用。完全本地运行、不联网、不上传、无次数限制。首次使用需一键部署环境（约 3-5 分钟，之后永久离线可用）。Use when the user needs to extract text from images, scanned PDFs or screenshots without uploading data to any cloud service.",
+  "lines": 82,
+  "bytes": 4874
+ },
+ {
+  "folder": "math-trick-skill-builder",
+  "name": "math-trick-skill-builder",
+  "description": "为数学大招/解题模型批量生成可复用的技能卡、可操作立体动画参数与同步例题，并直接写入本站数据层与闸门。用于新增大招、补例题、扩展动画场景、做覆盖率校验与发布。触发词：数学大招、技能卡、例题、动画模型、大招库、解密新高考、杨迪、覆盖检查。",
+  "lines": 90,
+  "bytes": 4536
+ },
+ {
+  "folder": "migrate-to-shoehorn",
+  "name": "migrate-to-shoehorn",
+  "description": "Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.",
+  "lines": 118,
+  "bytes": 2795
+ },
+ {
+  "folder": "minimax-docx",
+  "name": "minimax-docx",
+  "description": "Professional DOCX document creation, editing, and formatting using OpenXML SDK (.NET). Three pipelines: (A) create new documents from scratch, (B) fill/edit content in existing documents, (C) apply template formatting with XSD validation gate-check. MUST use this skill whenever the user wants to produce, modify, or format a Word document — including when they say \"write a report\", \"draft a proposal\", \"make a contract\", \"fill in this form\", \"reformat to match this template\", or any task whose final output is a .docx file. Even if the user doesn't mention \"docx\" explicitly, if the task implies a printable/formal document, use this skill.",
+  "lines": 274,
+  "bytes": 16011
+ },
+ {
+  "folder": "model-manager-gui",
+  "name": "model-manager-gui",
+  "description": "",
+  "lines": 45,
+  "bytes": 2804
+ },
+ {
+  "folder": "mower-ear-bilingual-video",
+  "name": "mower-ear-bilingual-video",
+  "description": "复刻\"磨耳英语\"式双语字幕动画学习视频的完整制作流程——把一段英文对白动画短片封装成底部逐句\"英文+中文\"双语字幕、右下角 CEFR 等级角标、左上角循环画中画贴纸、垫底音乐的英语听力学习视频。当用户要求\"做一条磨耳英语视频\"\"复刻双语字幕动画\"\"制作英语磨耳/影子跟读视频\"\"把动画短片做成双语学习视频\"\"做一条磨耳英语同款/二创/复刻\"，或给出参考视频问\"这种视频怎么做/怎么复刻/怎么批量做\"时使用。含现成素材二创与 AI 从零生成两条路线、字幕样式参数、ffmpeg 封装脚本、字幕格式模板与提示词模板。Use when the user wants to reproduce a bilingual English-learning video (animation clip + dual-language subtitles + level badge + PIP sticker), or asks how to make a \"磨耳英语\" style video.",
+  "lines": 68,
+  "bytes": 5513
+ },
+ {
+  "folder": "openmotion",
+  "name": "openmotion",
+  "description": "Build and remix playable browser games with OpenGame, or create and edit videos with OpenMotion. Connect to the hosted Cloud Streamable HTTP MCP service with OAuth 2.1 or PAT fallback when missing, auto-skip video template onboarding on game tasks, and continue through the matching specialist workflow. Use for setup and first use; an already-selected specialist continues directly. Repository development does not trigger production.",
+  "lines": 45,
+  "bytes": 7898
+ },
+ {
+  "folder": "openmotion-workbuddy",
+  "name": "openmotion-workbuddy",
+  "description": "Create and edit motion videos with OpenMotion or build playable browser games with OpenGame. Connects the hosted Cloud Streamable HTTP MCP endpoint, handles first-use onboarding, and routes to the recreate, template, director, production, media, design, or game workflow.",
+  "lines": 94,
+  "bytes": 8832
+ },
+ {
+  "folder": "pdf-local-ocr",
+  "name": "pdf-local-ocr",
+  "description": "把扫描件/图片型 PDF 批量 OCR 成「可检索双层 PDF」，之后任何 AI/Agent 工具用 get_text() 直接读取文字，无需再 OCR。纯本地运行，零 token 零积分。触发词：帮我OCR这些PDF、把这些扫描件OCR、把扫描件转成可检索、PDF识别文字、扫描件文字提取。",
+  "lines": 148,
+  "bytes": 7615
+ },
+ {
+  "folder": "pdf-text-extractor",
+  "name": "pdf-text-extractor",
+  "description": "PDF 文本提取助手：输入本地 PDF 文件（支持批量），文本型 PDF 直接提取文字层并统计字数与页数；扫描件检测到空文本层时明确告知，需环境具备 Tesseract.js 与 poppler 才能走 OCR。输出纯文本/Markdown/JSON。全程本地处理。当用户要求提取 PDF 文字、PDF 转文本、批量读取 PDF 内容时调用。",
+  "lines": 110,
+  "bytes": 6321
+ },
+ {
+  "folder": "pixar-kids-english-anime",
+  "name": "pixar-kids-english-anime",
+  "description": "复刻「皮克斯风 3D 儿童英语动画短视频」的完整工作流。当用户分享一条 3D 动画英语启蒙视频（拟人动物、反转搞笑剧情、中英双语字幕、童声配音）并问「怎么做的 / 怎么复刻 / 做一条同款 / 做成 skill」，或要批量产出此类儿童英语磨耳朵动画（如配合英语学习产品做配套内容）时使用。固化从视频逆向拆解到角色设定、逐镜生成、配音、双语字幕、合成的全流程。用户给参考视频时，先用 rea-video 方法论做逆向拆解，再走本复刻流程。",
+  "lines": 65,
+  "bytes": 6348
+ },
+ {
+  "folder": "plus-web-search",
+  "name": "plus-web-search",
+  "description": "对互联网做深度检索，覆盖跨境业务里那些没有结构化接口的问题：某个类目要什么认证、平台最近改了什么规则、某个供应商靠不靠谱。返回网页标题、URL（引用信息时要把链接给用户，让他能自己核实）、针对检索词提取的内容摘要、相关性评分（低分结果通常跑题可直接跳过），以及正文原文片段 —— 这一项通常就够直接回答问题，不必再抓一遍页面。检索深度与正文抓取由服务端固定为深度模式，每次调用的行为一致。检索词可以是完整问句（`亚马逊美国站厨房类目需要什么认证`），政策类问题加上年份能避开过期信息；查海外政策用英文命中率更高。当用户提到查一下、搜一下、网上查、联网查、帮我了解、最新消息、行业新闻、政策规定、平台规则、规则变了吗、合规要求、认证标准、FDA、CE、UL、FCC、CPC 认证、类目审核要求、类目开放了吗、侵权申诉流程、封店申诉、报关编码、HS 编码、关税税率、供应商背景、这家公司靠谱吗、展会信息、web search, search online, latest news, regulations, compliance requirements, certification, policy, tariff 时触发此技能。即使用户未明确提及“搜索”，只要其需求需要外部事实信息，而这类信息不属于商品数据（价格、销量、排名、专利、搜索趋势），也应触发。不适用于：亚马逊商品数据（用 plus-keepa-asin-insight 或 plus-amazon-search）、跨渠道比价（用 plus-google-shopping）、专利与侵权风险检索（用 plus-patent-search）、关键词搜索热度（用 plus-keyword-trend）、已经拿到具体网址后读它的完整正文（用 plus-web-crawl）。",
+  "lines": 153,
+  "bytes": 8276
+ },
+ {
+  "folder": "ponytail",
+  "name": "ponytail",
+  "description": "任何写代码、改代码、重构、技术选型或代码审查的任务都应使用；当用户说“ponytail”“少写代码”“最简单方案”“yagni”“别过度设计”， 或抱怨 AI 写太多、抽象太多、依赖太多时触发。以必要性阶梯交付最小完整改动，答复末尾说明跳过了什么与风险。 Use on any coding task, and when the user says ponytail, be lazy, simplest solution, yagni, or complains about over-engineering.",
+  "lines": 51,
+  "bytes": 3981
+ },
+ {
+  "folder": "ponytail-audit",
+  "name": "ponytail-audit",
+  "description": "审计整个代码库、某个目录或包时使用；用户说“审计代码库”“审查整个仓库”“找冗余”“哪里能删代码”“/ponytail-audit”时触发。 按严重度排序，只出报告不改代码。 Use for a whole-repo audit, finding bloat, and deciding what to delete, merge or split.",
+  "lines": 104,
+  "bytes": 5697
+ },
+ {
+  "folder": "ponytail-debt",
+  "name": "ponytail-debt",
+  "description": "汇总代码中所有 `shortcut:`（含旧写法 `ponytail:`）标注，形成延期债务台账；用户说“ponytail 债务”“列出所有 shortcut”“哪些被推迟了”“/ponytail-debt”时触发。 只读报告，不改代码。 Use to list deferred shortcuts as a debt ledger, one-shot and read-only.",
+  "lines": 47,
+  "bytes": 2125
+ },
+ {
+  "folder": "ponytail-gain",
+  "name": "ponytail-gain",
+  "description": "展示 Ponytail 上游公开的基准测试收益（代码量、token、成本、耗时、测试覆盖）；用户说“ponytail 效果”“节省了多少”“ponytail impact”时触发。 一次性展示，不写文件、不改模式。 Use to show Ponytail's published benchmark savings, one-shot display only.",
+  "lines": 55,
+  "bytes": 2631
+ },
+ {
+  "folder": "ponytail-help",
+  "name": "ponytail-help",
+  "description": "查询 Ponytail 的层级、技能与用法速查；用户说“ponytail 帮助”“怎么用 ponytail”“ponytail help”时触发。 一次性展示，不写文件、不改模式。 Use for a quick reference to ponytail levels, skills and usage, one-shot display only.",
+  "lines": 80,
+  "bytes": 3697
+ },
+ {
+  "folder": "ponytail-review",
+  "name": "ponytail-review",
+  "description": "审查当前改动、diff、某次提交或 PR 时使用；用户说“review 一下”“代码审查”“看这次改动”“是不是过度设计了”“/ponytail-review”时触发。 只出报告不改代码，按正确性、安全、真实负载、测试、性能、精简程度排序。 Use for code review, reviewing a diff, commit or PR, and when the user asks whether code is over-engineered.",
+  "lines": 102,
+  "bytes": 5488
+ },
+ {
+  "folder": "popost",
+  "name": "popost",
+  "description": "Reproduce reference videos with new content; create, reproduce and edit social image posts; save supported social links to My Inspirations. Use for video remakes, single-image posts, carousels, editable canvas/Studio projects and inspiration saving from TikTok, Instagram, X, Xiaohongshu, Douyin, YouTube, Threads, LinkedIn, Reddit, Bilibili, Lemon8, Kuaishou, WeChat or Weibo links, local media and written briefs. Retrieve only the source content supported by the selected link service.",
+  "lines": 126,
+  "bytes": 27417
+ },
+ {
+  "folder": "pr",
+  "name": "pr",
+  "description": "Use when writing a PR body.",
+  "lines": 170,
+  "bytes": 4169
+ },
+ {
+  "folder": "prompt-optimizer",
+  "name": "prompt-optimizer",
+  "description": "Transform vague user requests into precise, high-quality prompts. Two engines: template matching (3300+ library) + LLM meta-prompting (host AI as optimizer). Only activates when the user explicitly turns it on.",
+  "lines": 390,
+  "bytes": 16974
+ },
+ {
+  "folder": "prototype",
+  "name": "prototype",
+  "description": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
+  "lines": 26,
+  "bytes": 2603
+ },
+ {
+  "folder": "rea-video",
+  "name": "rea-video",
+  "description": "逆向拆解一条视频是怎么做出来的——逐镜头判断实拍 / 影视片段 / AI 生成 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧，以及实拍是否经过 AI 加工（换脸、对口型、风格化），标出后期叠加层（逐句字幕时间轴、花字、标题、贴纸 / GIF / 表情包、画中画）和用户真实素材，拆解人声、背景音乐、音效（卡在哪个画面事件上）与剪辑节奏，并给出可执行的复刻方案（可用 capsule-cinema、ChatCut 等复刻）；也能抓魔术揭秘、反转、高潮、穿帮等特殊时刻，出逐帧图解和慢放。当用户给出参考视频、问\"这条视频怎么做的 / 是不是 AI / 用了什么素材 / 怎么复刻 / 想二创或做一条同款 / 魔术怎么变的 / 抓高光\"时使用。Use when the user shares a reference video and asks how it was made, whether it is AI, what footage it uses, how to remake it, or how a magic trick works; reply in the user's language.",
+  "lines": 165,
+  "bytes": 24460
+ },
+ {
+  "folder": "realperson-anim-video",
+  "name": "realperson-anim-video",
+  "description": "制作\"真人动画\"短视频：用已有的真人主持人肖像（男女各 6 种表情）与场景图，程序化生成会说话的真人动画——嘴唇开合、表情切换、呼吸点头、说话光环、运镜、中英双语字幕与栏目包装；配音用免费 Edge TTS，全程本地渲染，零积分消耗。当用户要求\"真人动画视频/会说话的真人/真人主持人短视频/零积分视频/用现成真人照片做搞笑短片\"，或要为「每日一乐」「天之涯-海之角」栏目快速出样片时使用。不调用 ImageGen/VideoGen，不生成新的人脸图片。",
+  "lines": 70,
+  "bytes": 4230
+ },
+ {
+  "folder": "research",
+  "name": "research",
+  "description": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+  "lines": 12,
+  "bytes": 832
+ },
+ {
+  "folder": "retro",
+  "name": "retro",
+  "description": "Conduct a retrospective on a coding session.",
+  "lines": 44,
+  "bytes": 4379
+ },
+ {
+  "folder": "rhubarb-lip-sync",
+  "name": "rhubarb-lip-sync",
+  "description": "Generate viseme (mouth-shape) timing data from a speech recording using the locally installed Rhubarb Lip Sync 1.14.0 CLI. Use when the user asks to run Rhubarb Lip Sync, extract mouth cues / viseme timelines from audio (WAV/OGG/MP4/MP3), export TSV/XML/JSON/dat lip-sync data, improve English viseme accuracy with a dialog transcript, or check/reinstall the Rhubarb installation. Triggers include \"rhubarb\", \"rhubarb lip sync\", \"生成口型时间轴\", \"viseme\", \"口型数据\", \"口型对不上\". Note: Rhubarb produces 2D mouth-shape data for animation, not pixel-level lip-sync on real-person video; for direct video lip-sync use the wav2lip skill.",
+  "lines": 76,
+  "bytes": 4772
+ },
+ {
+  "folder": "scaffold-exercises",
+  "name": "scaffold-exercises",
+  "description": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.",
+  "lines": 106,
+  "bytes": 3589
+ },
+ {
+  "folder": "scan-pdf-to-docx",
+  "name": "scan-pdf-to-docx",
+  "description": "把扫描版/图片版 PDF（红头文件、制度、办法等）/扫描件/截图识别并还原为可编辑的 Word 文档。当用户要求\"识别 PDF 内容转成 Word/可编辑文档\"、\"把扫描件转 docx\"、\"PDF 转 Word 且要保留公文格式\"时使用。流程：检测文字层 → 渲染页面 → 视觉逐页转录 → 按党政机关公文版式生成 docx → 导出预览验证。当用户设置积分/成本上限时按步执行并控制在少量调用内完成。",
+  "lines": 73,
+  "bytes": 4680
+ },
+ {
+  "folder": "seedance-2-0",
+  "name": "seedance-2-0",
+  "description": "基于 Seedance 2.0 视频生成 的 AI 视频生成器，覆盖 Seedance2.0、Seedance 2、Seedance2、Seed Dance 2.0、字节 Seedance 的裸接口与全部公开模式。当用户需要 Seedance2.0、Seedance 2、Seedance2、Seed Dance 2.0、字节 Seedance、文生视频、图生视频、参考生视频、AI视频、视频生成、广告、TVC、带货、种草、短剧、漫剧 时使用此 Skill。",
+  "lines": 273,
+  "bytes": 9190
+ },
+ {
+  "folder": "setup-matt-pocock-skills",
+  "name": "setup-matt-pocock-skills",
+  "description": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
+  "lines": 122,
+  "bytes": 7535
+ },
+ {
+  "folder": "short-video-dialogue",
+  "name": "short-video-dialogue",
+  "description": "短视频对话制作——从参考短视频中抓取「双语情景英语教学」配方，并复刻成「真人出镜、动作表情到位、声音与字幕同步」的原创情景短剧。当用户要求抓取/解析本地视频的教学结构、逐句双语字幕、词汇卡与议价话术，或要求制作同款 60 秒英语教学短视频（脚本包：剧集 JSON、双语 SRT、词卡、分镜表；或成片：真人场景表演 + 配音 + 烧录字幕）时使用。触发词：短视频对话制作、抓取这个视频、提取视频里的 skill、做同款、双语情景对话、砍价/议价英语、真人场景表演、口型同步、表情动作。",
+  "lines": 149,
+  "bytes": 9745
+ },
+ {
+  "folder": "superpowers",
+  "name": "superpowers",
+  "description": "Agent 软件工程方法论框架：开始写码前先头脑风暴出规格，写可执行实施计划，强制红绿 TDD，子代理驱动开发，系统化调试与代码评审，收尾合并。当用户要做功能开发、重构、修复 bug、写实施计划、做代码评审，或提到「用 superpowers / 先想清楚再写 / 红绿测试 / 子代理开发」时触发。",
+  "lines": 53,
+  "bytes": 4766
+ },
+ {
+  "folder": "tdd",
+  "name": "tdd",
+  "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+  "lines": 39,
+  "bytes": 3926
+ },
+ {
+  "folder": "teach",
+  "name": "teach",
+  "description": "Teach the user a new skill or concept, within this workspace.",
+  "lines": 142,
+  "bytes": 9779
+ },
+ {
+  "folder": "to-questionnaire",
+  "name": "to-questionnaire",
+  "description": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+  "lines": 54,
+  "bytes": 2904
+ },
+ {
+  "folder": "to-spec",
+  "name": "to-spec",
+  "description": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
+  "lines": 75,
+  "bytes": 3043
+ },
+ {
+  "folder": "to-tickets",
+  "name": "to-tickets",
+  "description": "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).",
+  "lines": 105,
+  "bytes": 5775
+ },
+ {
+  "folder": "triage",
+  "name": "triage",
+  "description": "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.",
+  "lines": 112,
+  "bytes": 6558
+ },
+ {
+  "folder": "video-shotcraft",
+  "name": "video-shotcraft",
+  "description": "Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the Ink Press template, beat sync and sound design. Use for full product promos, reproducing Ink Press, single shot-card effects, or finding, adding, replacing and aligning sound effects in an existing product video or shot, including candidate-only SFX searches. 用真实页面、镜头卡与 Ink Press 模板制作产品宣传片；用户要求用 video-shotcraft 做视频、复刻模板、制作单镜头，或给已完成的产品片/镜头找音效候选、加音效、换音效、对齐声音时使用。",
+  "lines": 299,
+  "bytes": 23235
+ },
+ {
+  "folder": "videodownload",
+  "name": "videodownload",
+  "description": "解析抖音、视频号、快手、B站、即梦、tiktok等全平台短视频无水印下载地址。 当用户要去水印、提取短视频直链、下载无水印视频、解析分享链接时使用。 每次成功解析消耗用户匠者开放密钥对应的 10 积分。",
+  "lines": 97,
+  "bytes": 3316
+ },
+ {
+  "folder": "voicestudio",
+  "name": "voicestudio",
+  "description": "Generate local speech with saved or designed voices, transcribe audio, and automate dubbing or narration workflows through VoiceStudio's REST API or MCP server. Use when the user wants to work with VoiceStudio audio or connect it to an agent or automation.",
+  "lines": 87,
+  "bytes": 6435
+ },
+ {
+  "folder": "wait-what",
+  "name": "wait-what",
+  "description": "Stop. That last message did not land: re-pitch it.",
+  "lines": 7,
+  "bytes": 396
+ },
+ {
+  "folder": "wav2lip",
+  "name": "wav2lip",
+  "description": "Run local Wav2Lip lip-sync on this machine using the installed PyTorch CPU environment and pretrained weights. This skill should be used when the user asks to make a face photo or video speak in sync with an audio track using Wav2Lip, to lip-sync a dubbed video, to check or repair the Wav2Lip installation, or to tune Wav2Lip parameters (pads, resize factor, smoothing, checkpoint choice). Triggers include \"wav2lip\", \"用 Wav2Lip 对口型\", \"让照片/视频按配音说话\", \"修一下 Wav2Lip 环境\".",
+  "lines": 70,
+  "bytes": 4102
+ },
+ {
+  "folder": "wayfinder",
+  "name": "wayfinder",
+  "description": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+  "lines": 128,
+  "bytes": 12452
+ },
+ {
+  "folder": "web-design-motion-system",
+  "name": "web-design-motion-system",
+  "description": "[TODO: Complete and informative explanation of what the skill does and when to use it. Include WHEN to use this skill - specific scenarios, file types, or tasks that trigger it.]",
+  "lines": 85,
+  "bytes": 4123
+ },
+ {
+  "folder": "web-design-system",
+  "name": "web-design-system",
+  "description": "网页设计与前沿动效的系统提示词引擎。当用户要做网页/落地页/作品集/官网/后台看板，要求\"有动感\"\"高级感\"\"玻璃质感\"\"追光\"\"磁吸\"\"错落浮现\"\"路径描字\"等前沿视觉效果，或需要查阅设计灵感站/字体/配色/图标资源时使用。内含 16 项核心动效提示词、国内外设计理念分层、7 大资源站调阅入口。触发词：网页设计、设计风格、动效提示词、ui-motion、前端效果、玻璃态、追光、磁吸按钮、配色、设计系统。",
+  "lines": 85,
+  "bytes": 5753
+ },
+ {
+  "folder": "weread-skills",
+  "name": "weread-skills",
+  "description": "微信读书助手 — 搜索书籍、管理书架、查看笔记划线、浏览书评、阅读统计、发现推荐好书",
+  "lines": 109,
+  "bytes": 6802
+ },
+ {
+  "folder": "wizard",
+  "name": "wizard",
+  "description": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.",
+  "lines": 44,
+  "bytes": 4123
+ },
+ {
+  "folder": "wordking-library-updater",
+  "name": "wordking-library-updater",
+  "description": "更新「单词王者」项目（danci-yiba）的全部或轮转词库，包括实时选课、标点归一化查重、编写 30 词阶段文件、挂载批次、跑质量闸门、构建、覆盖发布与线上验证。当用户说「更新所有库」「每库加 30 词」「词库更新」「全库轮转」「继续更新词库」，或要求把这套更新流程沉淀为 Skill 时触发。仅沉淀流程时不改词库数据。",
+  "lines": 74,
+  "bytes": 6840
+ },
+ {
+  "folder": "workbuddy-daily-rewards-auto",
+  "name": "workbuddy-daily-rewards-auto",
+  "description": "零参数一条命令跑完 WorkBuddy 每日积分：自动签到、派猫猫旅行先领后派、成长中心接受任务与领取奖励、连签奖励兑换、免费抽奖，最后输出积分余额与连签缺口。适合挂定时任务每天自动领取，也适合用户说「把今天的积分全领了」。",
+  "lines": 74,
+  "bytes": 3847
+ },
+ {
+  "folder": "workbuddy-usage-analysis",
+  "name": "workbuddy-usage-analysis",
+  "description": "Analyze WorkBuddy usage details and generate a Chinese report with cost, trend, anomaly, and credit-expiration analysis.",
+  "lines": 132,
+  "bytes": 5262
+ },
+ {
+  "folder": "workmummy",
+  "name": "workmummy",
+  "description": "把本机变成离线可用的本地大模型服务并接入 WorkBuddy，同时提供模型的全生命周期管理——随时下载官方库最新版本、检测并更新到新版本、卸载模型、一键体检并自动配置个人电脑（检测硬件、修复模型目录、选型、部署、写入 WorkBuddy 配置）、WorkBuddy 内置的模型下载管理界面（MCP：选择配置模型与存储位置、开始/暂停/取消下载、查看进度速度状态错误、已下载列表）、🐱 桌面悬浮助手（始终置顶、点击切换主模型/停止当前模型/加载其他模型/备用池联合多模型）、本地网页管理面板、以及 Workmummy 自身的版本更新与卸载。当用户提出\"部署本地大模型\"\"本地跑模型\"\"接入 Ollama\"\"根据电脑配置推荐模型\"\"离线/隐私运行模型\"\"零成本用模型\"\"下载最新模型\"\"更新模型\"\"卸载模型\"\"管理本地模型\"\"打开模型下载管理器\"\"管理模型下载\"\"查看下载进度\"\"配置模型存储位置\"\"打开模型面板\"\"切换模型\"\"停止模型\"\"猫咪悬浮窗\"\"打开悬浮助手\"\"管理模型池\"\"安装 Ollama\"\"自动安装 Ollama\"\"更新 Workmummy\"\"卸载 Workmummy\"等需求时使用本技能。",
+  "lines": 311,
+  "bytes": 29311
+ },
+ {
+  "folder": "writing-for-agents",
+  "name": "writing-for-agents",
+  "description": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+  "lines": 81,
+  "bytes": 10886
+ },
+ {
+  "folder": "xixi-weread-skill",
+  "name": "xixi-weread-skill",
+  "description": "把微信读书的书架和划线笔记整理成本地 HTML 阅读库。提供两条命令：init（引导获取 API Key 并生成「我的书架.html」）、read <书名>（把某本书的章节/热门划线/个人划线/想法整理成「书籍整理/《书名》.html」并接回书架页）。只要用户提到微信读书、weread、我的书架、读书笔记库、划线、想法、书籍整理、阅读进度同步，或者说「同步一下书架」「整理下这本书的笔记」「初始化读书库」「read 某本书」——即使没点名这个 skill，也要用它。用户在 Obsidian 读书笔记库（含 Agent.md / 书籍整理/ / 我的书架.html）里干活时同样优先用它。",
+  "lines": 213,
+  "bytes": 13635
+ },
+ {
+  "folder": "zimage-local-gen",
+  "name": "zimage-local-gen",
+  "description": "本机零积分 AI 生图通道（Z-Image Turbo + ComfyUI）。当需要生成配图/封面/主视觉且要避开积分消耗、或需要可商用无水印的图时使用。触发词：本地生图、零积分生图、免费出图、Z-Image、ComfyUI 出图、封面图生成、别用积分生图。",
+  "lines": 71,
+  "bytes": 4905
+ }
+]
